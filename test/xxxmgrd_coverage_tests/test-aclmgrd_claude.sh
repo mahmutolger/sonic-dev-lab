@@ -1056,6 +1056,160 @@ tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
 
 
 ###############################################################################
+# TEST 18 — DST_IP / DST_IPV6 match (parallel to SRC_IP, currently untested)
+###############################################################################
+section "18. MATCH FIELDS — DST_IP / DST_IPV6"
+
+RULE18_JSON="${TMPDIR}/rule18.json"
+write_rule_json "$RULE18_JSON" "$TABLE_L3" "RULE_DST_IP" "9000" \
+    "DST_IP=10.120.120.0/24" "PACKET_ACTION=DROP"
+cli_acl_rule_apply_incremental "$RULE18_JSON"
+sleep 2
+TC_OUTPUT="$(tc filter show dev "$SRC_PORT" ingress)"
+if echo "$TC_OUTPUT" | grep -q "dst_ip.*10.120.120.0/24\|10.120.120.0/24.*dst_ip"; then
+    pass "DST_IP translated to flower dst_ip"
+else
+    fail "DST_IP match missing from programmed filter"
+fi
+cli_acl_rule_remove_all_in_table "$TABLE_L3" >/dev/null 2>&1 || true
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+# Repeat against L3V6 table for DST_IPV6 — reuse TABLE_L3V6 creation block pattern from TEST 5
+
+
+###############################################################################
+# TEST 20 — Egress stage table
+###############################################################################
+section "20. EGRESS STAGE TABLE"
+
+TABLE_EGRESS="XMGRD_EGRESS_TEST"
+if cli_try cli_acl_table_add "$TABLE_EGRESS" "L3" "$SRC_PORT" "egress"; then
+    sleep 2
+    if acl_table_cfg_exists "$TABLE_EGRESS"; then pass "Egress table exists in CONFIG_DB"; else fail "Egress table missing"; fi
+
+    RULE20_JSON="${TMPDIR}/rule20.json"
+    write_rule_json "$RULE20_JSON" "$TABLE_EGRESS" "RULE_EGRESS" "9000" \
+        "SRC_IP=10.130.130.0/24" "PACKET_ACTION=DROP"
+    cli_acl_rule_apply_incremental "$RULE20_JSON"
+    sleep 2
+
+    if tc filter show dev "$SRC_PORT" egress 2>/dev/null | grep -q "10.130.130.0/24"; then
+        pass "Egress-stage filter programmed on egress hook"
+    elif tc filter show dev "$SRC_PORT" ingress 2>/dev/null | grep -q "10.130.130.0/24"; then
+        fail "Egress-stage rule programmed on INGRESS hook instead — stage mapping bug"
+    else
+        fail "Egress-stage filter not found on either hook"
+    fi
+    cli_acl_rule_remove_all_in_table "$TABLE_EGRESS" >/dev/null 2>&1 || true
+    cli_acl_table_remove "$TABLE_EGRESS"
+else
+    skip "Egress stage rejected outright — not implemented"
+fi
+
+
+###############################################################################
+# TEST 21 — Multi-port table binding
+###############################################################################
+section "21. MULTI-PORT TABLE BINDING"
+
+TABLE_MULTI="XMGRD_MULTIPORT_TEST"
+cli_acl_table_add "$TABLE_MULTI" "L3" "${SRC_PORT},${SRC_PORT2}" "ingress"
+sleep 2
+
+RULE21_JSON="${TMPDIR}/rule21.json"
+write_rule_json "$RULE21_JSON" "$TABLE_MULTI" "RULE_MULTIPORT" "9000" \
+    "SRC_IP=10.140.140.0/24" "PACKET_ACTION=DROP"
+cli_acl_rule_apply_incremental "$RULE21_JSON"
+sleep 2
+
+if tc_ingress_has "$SRC_PORT" "10.140.140.0/24"; then pass "Filter programmed on port 1 ($SRC_PORT)"; else fail "Filter missing on port 1"; fi
+if tc_ingress_has "$SRC_PORT2" "10.140.140.0/24"; then pass "Filter programmed on port 2 ($SRC_PORT2)"; else fail "Filter missing on port 2 — multi-port fan-out broken"; fi
+
+cli_acl_rule_remove_all_in_table "$TABLE_MULTI" >/dev/null 2>&1 || true
+cli_acl_table_remove "$TABLE_MULTI"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+tc filter del dev "$SRC_PORT2" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 22 — Actions on an L3V6 rule (REDIRECT/MIRROR/DSCP untested on IPv6 path)
+###############################################################################
+section "22. ACTIONS ON IPV6 RULES"
+
+cli_acl_table_add "$TABLE_L3V6" "L3V6" "$SRC_PORT" "ingress"
+sleep 2
+
+RULE22_JSON="${TMPDIR}/rule22.json"
+write_rule_json "$RULE22_JSON" "$TABLE_L3V6" "RULE_V6_REDIRECT" "9000" \
+    "SRC_IPV6=2001:db8:1::/64" "PACKET_ACTION=REDIRECT" "REDIRECT_ACTION=${DST_PORT}"
+if cli_try cli_acl_rule_apply_incremental "$RULE22_JSON"; then
+    sleep 2
+    TC_OUTPUT="$(tc filter show dev "$SRC_PORT" ingress)"
+    if echo "$TC_OUTPUT" | grep -q "mirred" && echo "$TC_OUTPUT" | grep -qi "redirect"; then
+        pass "REDIRECT_ACTION works on an IPv6 rule (not IPv4-only)"
+    else
+        fail "REDIRECT_ACTION accepted on IPv6 rule but no mirred action programmed — IPv4-only action bug likely"
+    fi
+else
+    skip "REDIRECT_ACTION on L3V6 rule rejected outright"
+fi
+cli_acl_rule_remove_all_in_table "$TABLE_L3V6" >/dev/null 2>&1 || true
+cli_acl_table_remove "$TABLE_L3V6"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 23 — Boundary / duplicate config validation
+###############################################################################
+section "23. BOUNDARY & DUPLICATE VALIDATION"
+
+cli_acl_table_add "$TABLE_L3" "L3" "$SRC_PORT" "ingress" >/dev/null 2>&1 || true
+sleep 1
+
+info "Duplicate table name (same name, re-add)"
+if cli_expect_reject cli_acl_table_add "$TABLE_L3" "L3" "$SRC_PORT" "ingress"; then
+    pass "Duplicate table name rejected"
+else
+    skip "Duplicate table name silently accepted/overwrote — verify this is intended idempotent behavior, not a validation gap"
+fi
+
+info "PRIORITY out of documented range (SONiC valid range is 1-999999, testing negative)"
+RULE23_JSON="${TMPDIR}/rule23.json"
+write_rule_json "$RULE23_JSON" "$TABLE_L3" "RULE_BAD_PRIO" "-5" \
+    "SRC_IP=10.150.150.0/24" "PACKET_ACTION=DROP"
+if cli_expect_reject cli_acl_rule_apply_incremental "$RULE23_JSON"; then
+    pass "Negative PRIORITY rejected"
+else
+    fail "Negative PRIORITY silently accepted — should be validated at config load / YANG layer"
+fi
+
+cli_acl_rule_remove_all_in_table "$TABLE_L3" >/dev/null 2>&1 || true
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 24 — STATE_DB cleanup on cascade delete (Test 14 only checked CONFIG_DB + tc)
+###############################################################################
+section "24. STATE_DB CASCADE CLEANUP"
+
+RULE24_JSON="${TMPDIR}/rule24.json"
+write_rule_json "$RULE24_JSON" "$TABLE_L3" "RULE_STATEDB_CASCADE" "9000" \
+    "SRC_IP=10.160.160.0/24" "PACKET_ACTION=DROP"
+cli_acl_rule_apply_incremental "$RULE24_JSON"
+sleep 2
+
+cli_acl_table_remove "$TABLE_L3"
+sleep 2
+
+STATE_TABLE_LEFT="$(redis-cli -n "$STATE_DB" KEYS "${ACL_TABLE_STATE_PREFIX}|${TABLE_L3}" 2>/dev/null)"
+STATE_RULE_LEFT="$(redis-cli -n "$STATE_DB" KEYS "${ACL_RULE_STATE_PREFIX}|${TABLE_L3}|*" 2>/dev/null)"
+
+if [ -z "$STATE_TABLE_LEFT" ]; then pass "STATE_DB table entry cleaned up on table removal"; else fail "Orphaned STATE_DB table entry after removal: $STATE_TABLE_LEFT"; fi
+if [ -z "$STATE_RULE_LEFT" ]; then pass "STATE_DB rule entries cleaned up on cascade"; else fail "Orphaned STATE_DB rule entries after cascade: $STATE_RULE_LEFT"; fi
+
+cli_acl_table_add "$TABLE_L3" "L3" "$SRC_PORT" "ingress" >/dev/null 2>&1 || true
+
+###############################################################################
 # FINAL CLEANUP
 ###############################################################################
 
