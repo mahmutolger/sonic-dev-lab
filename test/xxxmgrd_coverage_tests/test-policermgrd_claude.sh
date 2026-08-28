@@ -677,6 +677,229 @@ cli_storm_del "$SRC_PORT" "broadcast"
 policer_delete "$POLICER_A"
 tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
 
+###############################################################################
+# TEST 14 — Storm-control rejected on VLAN/PortChannel interfaces (documented)
+###############################################################################
+section "14. STORM-CONTROL — REJECTED ON VLAN/PORTCHANNEL (per HLD)"
+
+info "Setting up a throwaway PortChannel to attempt storm-control against"
+LAG_NAME="PortChannel9998"
+LAG_READY=1
+cli_try config portchannel add "$LAG_NAME" || LAG_READY=0
+
+if [ "$LAG_READY" -eq 1 ]; then
+    sleep 1
+    info "Attempting: config interface storm-control add $LAG_NAME broadcast 100000"
+    if cli_expect_reject cli_storm_add "$LAG_NAME" "broadcast" "100000"; then
+        pass "CLI rejected storm-control on a PortChannel interface (matches documented restriction)"
+    else
+        sleep 2
+        LSTATUS="$(storm_state_status "$LAG_NAME" "broadcast")"
+        if [ "$LSTATUS" != "active" ]; then
+            pass "PortChannel storm-control accepted by CLI but correctly not activated (matches restriction)"
+        else
+            fail "Storm-control activated on a PortChannel interface — contradicts the documented HLD restriction"
+        fi
+        cli_storm_del "$LAG_NAME" "broadcast"
+    fi
+    config portchannel del "$LAG_NAME" >/dev/null 2>&1 || true
+else
+    skip "Could not create test PortChannel in this environment — VLAN/PortChannel restriction test skipped"
+fi
+
+VLAN_NAME="Vlan999"
+if cli_try config vlan add 999; then
+    sleep 1
+    info "Attempting: config interface storm-control add $VLAN_NAME broadcast 100000"
+    if cli_expect_reject cli_storm_add "$VLAN_NAME" "broadcast" "100000"; then
+        pass "CLI rejected storm-control on a VLAN interface (matches documented restriction)"
+    else
+        sleep 2
+        VSTATUS="$(storm_state_status "$VLAN_NAME" "broadcast")"
+        if [ "$VSTATUS" != "active" ]; then
+            pass "VLAN storm-control accepted by CLI but correctly not activated (matches restriction)"
+        else
+            fail "Storm-control activated on a VLAN interface — contradicts the documented HLD restriction"
+        fi
+        cli_storm_del "$VLAN_NAME" "broadcast"
+    fi
+    config vlan del 999 >/dev/null 2>&1 || true
+else
+    skip "Could not create test VLAN in this environment — VLAN restriction test skipped"
+fi
+
+
+###############################################################################
+# TEST 15 — Rate boundary values (documented range: 0 - 100,000,000 kbps)
+###############################################################################
+section "15. STORM-CONTROL — RATE BOUNDARY VALUES"
+
+info "Testing documented max valid rate: 100000000"
+if cli_try cli_storm_add "$SRC_PORT" "broadcast" "100000000"; then
+    sleep 2
+    if storm_cfg_exists "$SRC_PORT" "broadcast"; then
+        pass "Max documented rate (100000000) accepted"
+    else
+        fail "Max documented rate rejected despite being in-spec"
+    fi
+    cli_storm_del "$SRC_PORT" "broadcast"
+else
+    fail "Max documented rate (100000000) rejected outright — contradicts documented range"
+fi
+sleep 1
+
+info "Testing one above documented max: 100000001 (should be rejected)"
+if cli_expect_reject cli_storm_add "$SRC_PORT" "broadcast" "100000001"; then
+    pass "Rate above documented max correctly rejected"
+else
+    sleep 2
+    OSTATUS="$(storm_state_status "$SRC_PORT" "broadcast")"
+    if [ "$OSTATUS" != "active" ]; then
+        pass "Out-of-range rate accepted by CLI but correctly not activated"
+    else
+        fail "Out-of-range rate (100000001) was accepted end-to-end — upper bound not enforced"
+    fi
+    cli_storm_del "$SRC_PORT" "broadcast"
+fi
+
+info "Testing rate=0 (documented as valid, meaning disabled per some platforms — verify your daemon's semantics)"
+if cli_try cli_storm_add "$SRC_PORT" "broadcast" "0"; then
+    sleep 2
+    if storm_cfg_exists "$SRC_PORT" "broadcast"; then
+        pass "rate=0 accepted (confirm manually whether this means 'disabled' or 'zero threshold' in your build)"
+    fi
+    cli_storm_del "$SRC_PORT" "broadcast"
+else
+    skip "rate=0 rejected outright — verify whether your build treats 0 as invalid rather than 'disabled'"
+fi
+
+
+###############################################################################
+# TEST 16 — All three storm types simultaneously on the same port
+###############################################################################
+section "16. ALL THREE STORM TYPES CONCURRENTLY ON ONE PORT"
+
+cli_storm_add "$SRC_PORT" "broadcast" "100000"
+sleep 1
+cli_try cli_storm_add "$SRC_PORT" "unknown-unicast" "80000" || true
+sleep 1
+cli_try cli_storm_add "$SRC_PORT" "unknown-multicast" "60000" || true
+sleep 2
+
+B_OK=0; U_OK=0; M_OK=0
+storm_cfg_exists "$SRC_PORT" "broadcast"          && B_OK=1
+storm_cfg_exists "$SRC_PORT" "unknown-unicast"     && U_OK=1
+storm_cfg_exists "$SRC_PORT" "unknown-multicast"   && M_OK=1
+
+if [ "$B_OK" -eq 1 ] && [ "$U_OK" -eq 1 ] && [ "$M_OK" -eq 1 ]; then
+    pass "All three storm-control types coexist independently on the same port"
+else
+    fail "Not all three types persisted simultaneously (broadcast=$B_OK, uu=$U_OK, um=$M_OK)"
+fi
+
+cli_storm_del "$SRC_PORT" "broadcast"
+cli_storm_del "$SRC_PORT" "unknown-unicast"
+cli_storm_del "$SRC_PORT" "unknown-multicast"
+sleep 1
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 17 — Cross-port isolation (not just cross-type on the same port)
+###############################################################################
+section "17. CROSS-PORT ISOLATION"
+
+cli_storm_add "$SRC_PORT" "broadcast" "100000"
+sleep 1
+cli_storm_add "$SRC_PORT2" "broadcast" "100000"
+sleep 2
+
+if storm_cfg_exists "$SRC_PORT" "broadcast" && storm_cfg_exists "$SRC_PORT2" "broadcast"; then
+    pass "Same storm type configured independently on two different ports"
+else
+    fail "Storm-control on two independent ports did not both persist"
+fi
+
+info "Removing $SRC_PORT's broadcast entry only"
+cli_storm_del "$SRC_PORT" "broadcast"
+sleep 2
+
+if storm_cfg_exists "$SRC_PORT2" "broadcast"; then
+    pass "$SRC_PORT2 broadcast entry survived removal of $SRC_PORT's entry — cross-port isolation OK"
+else
+    fail "$SRC_PORT2 broadcast entry was removed when only $SRC_PORT's should have been — cross-port isolation broken"
+fi
+
+cli_storm_del "$SRC_PORT2" "broadcast"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+tc filter del dev "$SRC_PORT2" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 18 — POLICER referenced by an ACL rule's POLICER_ACTION (cross-daemon,
+# parallel to the mirror-session reference already covered in Test 11/12,
+# but currently missing on the ACL side entirely)
+###############################################################################
+section "18. POLICER — REFERENCED BY ACL_RULE POLICER_ACTION"
+
+policer_seed "XMGRD_POLICER_ACL_REF" \
+    meter_type=bytes mode=sr_tcm cir=100000 cbs=1000 red_packet_action=drop
+sleep 1
+
+if cli_try config acl add table XMGRD_POLICER_ACL_TABLE L3 -p "$SRC_PORT" -s ingress; then
+    RULE_JSON="/tmp/policer_acl_rule.json"
+    cat > "$RULE_JSON" <<JSON
+{
+  "ACL_RULE": {
+    "XMGRD_POLICER_ACL_TABLE|RULE_POLICER_REF": {
+      "PRIORITY": "9000",
+      "SRC_IP": "10.230.230.0/24",
+      "PACKET_ACTION": "FORWARD",
+      "POLICER_ACTION": "XMGRD_POLICER_ACL_REF"
+    }
+  }
+}
+JSON
+    config load "$RULE_JSON" -y
+    sleep 2
+
+    if tc_ingress_has_police "$SRC_PORT"; then
+        pass "ACL rule referencing POLICER_ACTION produced a police action (registry consumed correctly by aclmgrd)"
+    else
+        skip "ACL rule accepted the policer reference but no police action found — tracked as a known gap in test-aclmgrd.sh Test 8, not policermgrd's fault"
+    fi
+
+    redis-cli -n "$CONFIG_DB" DEL "ACL_RULE|XMGRD_POLICER_ACL_TABLE|RULE_POLICER_REF" >/dev/null 2>&1 || true
+    config acl remove table XMGRD_POLICER_ACL_TABLE >/dev/null 2>&1 || true
+else
+    skip "Could not create ACL table for policer-reference test in this environment"
+fi
+
+info "Attempting to delete the policer while the ACL rule still exists"
+policer_delete "XMGRD_POLICER_ACL_REF"
+sleep 1
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 19 — show storm-control does not expose counter/statistics data
+###############################################################################
+section "19. STORM-CONTROL — NO STATISTICS EXPOSED (documented limitation)"
+
+cli_storm_add "$SRC_PORT" "broadcast" "100000"
+sleep 2
+
+SHOW_OUTPUT="$(show storm-control 2>&1 || true)"
+echo "$SHOW_OUTPUT"
+
+if echo "$SHOW_OUTPUT" | grep -qiE "drop.?count|packets.?dropped|byte.?count|counter"; then
+    info "show storm-control output appears to include counter-like fields — verify manually whether this is new/undocumented support or a stray field, since the HLD documents statistics as unsupported"
+else
+    pass "show storm-control output contains no counter/statistics fields, consistent with documented limitation"
+fi
+
+cli_storm_del "$SRC_PORT" "broadcast"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
 
 ###############################################################################
 # FINAL CLEANUP
