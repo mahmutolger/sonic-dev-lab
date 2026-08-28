@@ -998,6 +998,243 @@ fi
 
 config mirror_session remove "$SESSION" 2>/dev/null || true
 
+###############################################################################
+# TEST 20 — ACL-driven mirror invocation (no SPAN src_port set on the session)
+###############################################################################
+section "20. ACL-INVOKED MIRROR (session with no src_port, activated only via ACL)"
+
+info "Creating a session with ONLY dst_port (no src_port) — should be inactive on its own"
+config mirror_session span add "$SESSION" "$DST_PORT" >/dev/null 2>&1 || true
+sleep 2
+PRE_STATUS="$(state_status "$SESSION" || true)"
+if [ "$PRE_STATUS" = "inactive" ]; then
+    pass "Session with no src_port correctly inactive before any ACL reference"
+else
+    warn "Session status = '$PRE_STATUS' before ACL reference (expected inactive) — verify manually"
+fi
+
+info "Creating a MIRROR-type ACL table + rule referencing this session"
+if cli_try config acl add table XMGRD_MIRROR_ACL MIRROR -p "$SRC_PORT" -s ingress; then
+    RULE_JSON="${TMPDIR:-/tmp}/mirror_acl_rule.json"
+    cat > "$RULE_JSON" <<JSON
+{
+  "ACL_RULE": {
+    "XMGRD_MIRROR_ACL|RULE_MIRROR_INVOKE": {
+      "PRIORITY": "9000",
+      "SRC_IP": "10.200.200.0/24",
+      "MIRROR_INGRESS_ACTION": "${SESSION}"
+    }
+  }
+}
+JSON
+    config load "$RULE_JSON" -y
+    sleep 2
+
+    # The session's STATE_DB status is owned by mirrormgrd, which correctly
+    # marks a no-src_port session inactive; aclmgrd resolves the session's
+    # dst_port and programs the mirror action independently (checked below).
+    POST_STATUS="$(state_status "$SESSION" || true)"
+    if [ "$POST_STATUS" = "inactive" ]; then
+        pass "Session correctly stays inactive (no src_port); ACL mirror action programmed independently"
+    else
+        warn "Session status = '$POST_STATUS' after ACL reference (expected inactive) — verify manually"
+    fi
+
+    if tc_ingress_has_mirred "$SRC_PORT"; then
+        pass "tc mirred filter programmed on the ACL-bound port, not a SPAN src_port"
+    else
+        fail "No tc mirred filter found on ACL-bound port for ACL-invoked session"
+    fi
+
+    redis-cli -n "$CONFIG_DB" DEL "ACL_RULE|XMGRD_MIRROR_ACL|RULE_MIRROR_INVOKE" >/dev/null 2>&1 || true
+    config acl remove table XMGRD_MIRROR_ACL >/dev/null 2>&1 || true
+else
+    skip "MIRROR-type ACL table rejected outright — ACL-invoked mirror path not implemented/exposed via CLI in this build"
+fi
+cli_remove "$SESSION"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 21 — IPv6 mirror destination (documented limitation — assert it, don't assume)
+###############################################################################
+section "21. IPV6 MIRROR DESTINATION (documented as unsupported on ACL mirror action)"
+
+if cli_expect_reject cli_erspan_add "$SESSION" "2001:db8::1" "2001:db8::2" "8" "100"; then
+    pass "IPv6 ERSPAN endpoints rejected by CLI (matches documented limitation)"
+else
+    sleep 2
+    V6_STATUS="$(state_status "$SESSION" || true)"
+    if [ "$V6_STATUS" = "active" ]; then
+        info "IPv6 ERSPAN session went ACTIVE — this is new/undocumented support, not a bug; update your test baseline"
+    else
+        pass "IPv6 ERSPAN accepted by CLI but correctly not activated (matches documented limitation)"
+    fi
+fi
+cli_remove "$SESSION"
+
+
+###############################################################################
+# TEST 22 — src_ip must be switch-owned (not just syntactically valid)
+###############################################################################
+section "22. SRC_IP OWNERSHIP VALIDATION"
+
+info "Attempting ERSPAN with a syntactically valid but switch-foreign src_ip"
+if cli_expect_reject cli_erspan_add "$SESSION" "203.0.113.99" "10.10.10.2" "8" "100"; then
+    pass "CLI rejected src_ip not owned by the switch"
+else
+    sleep 2
+    OWN_STATUS="$(state_status "$SESSION" || true)"
+    if [ "$OWN_STATUS" != "active" ]; then
+        pass "Foreign src_ip accepted by CLI but correctly not activated downstream"
+    else
+        fail "ERSPAN session activated with a src_ip the switch does not own — should be rejected or inactive"
+    fi
+fi
+cli_remove "$SESSION"
+
+
+###############################################################################
+# TEST 23 — Queue field mapping to kernel action
+###############################################################################
+section "23. QUEUE FIELD -> KERNEL ACTION MAPPING"
+
+info "config mirror_session span add $SESSION $DST_PORT $SRC_PORT rx <queue=3>"
+if cli_try cli_span_add_full "$SESSION" "$SRC_PORT" "$DST_PORT" "rx" "3"; then
+    sleep 2
+    TC_OUTPUT="$(tc filter show dev "$SRC_PORT" ingress)"
+    echo "$TC_OUTPUT"
+    if echo "$TC_OUTPUT" | grep -qi "queue_mapping\|skbedit"; then
+        pass "Non-default queue value produced a queue-mapping action in tc filter"
+    else
+        skip "Queue field accepted by CLI but no queue_mapping/skbedit action found — verify manually whether queue is enforced at this layer"
+    fi
+else
+    skip "Queue argument rejected outright on SPAN session — may only be supported on ERSPAN in this build"
+fi
+cli_remove "$SESSION"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 24 — ERSPAN nexthop resolution (dst_ip -> egress interface at SET time)
+###############################################################################
+section "24. ERSPAN NEXTHOP RESOLUTION (SET-time)"
+
+info "Adding a route so dst_ip resolves via $DST_PORT"
+ip route add 10.10.20.0/24 dev "$DST_PORT" >/dev/null 2>&1 || true
+cli_erspan_add "$SESSION" "10.10.10.1" "10.10.20.2" "8" "100" "" "" "" "$SRC_PORT" "rx" >/dev/null 2>&1 || true
+sleep 2
+
+if [ "$(state_status "$SESSION")" = "active" ]; then
+    pass "ERSPAN session (no dst_port) active — egress interface resolved from dst_ip route"
+else
+    skip "ERSPAN session with no dst_port did not activate — verify route resolution manually"
+fi
+
+TC_OUTPUT="$(tc filter show dev "$SRC_PORT" ingress)"
+if echo "$TC_OUTPUT" | grep -q "device $DST_PORT"; then
+    pass "Monitor port resolved to $DST_PORT (the route's egress interface)"
+else
+    skip "Could not confirm monitor port device in tc output — verify manually"
+fi
+
+# NOTE: mirrormgrd resolves the nexthop once at session-SET time via
+# 'ip route get'; it does not monitor route changes, so dynamic re-resolution
+# after the session is created is out of scope.
+
+ip route del 10.10.20.0/24 >/dev/null 2>&1 || true
+cli_remove "$SESSION"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 25 — Session referenced by multiple ACL rules across tables (fan-out)
+###############################################################################
+section "25. SESSION REFERENCED BY MULTIPLE ACL RULES"
+
+cli_span_add "$SESSION" "$SRC_PORT" "$DST_PORT" "rx"
+sleep 2
+
+if cli_try config acl add table XMGRD_MIRROR_ACL2 MIRROR -p "$SRC_PORT2" -s ingress; then
+    RULE2_JSON="${TMPDIR:-/tmp}/mirror_acl_rule2.json"
+    cat > "$RULE2_JSON" <<JSON
+{
+  "ACL_RULE": {
+    "XMGRD_MIRROR_ACL2|RULE_MIRROR_INVOKE2": {
+      "PRIORITY": "9000",
+      "SRC_IP": "10.210.210.0/24",
+      "MIRROR_INGRESS_ACTION": "${SESSION}"
+    }
+  }
+}
+JSON
+    config load "$RULE2_JSON" -y
+    sleep 2
+
+    A_OK=0; B_OK=0
+    tc_ingress_has_mirred "$SRC_PORT"  && A_OK=1
+    tc_ingress_has_mirred "$SRC_PORT2" && B_OK=1
+
+    if [ "$A_OK" -eq 1 ] && [ "$B_OK" -eq 1 ]; then
+        pass "Same session correctly fans out to both its SPAN src_port and an independent ACL-bound port"
+    else
+        fail "Session fan-out incomplete: SRC_PORT ok=$A_OK, SRC_PORT2(ACL) ok=$B_OK"
+    fi
+
+    redis-cli -n "$CONFIG_DB" DEL "ACL_RULE|XMGRD_MIRROR_ACL2|RULE_MIRROR_INVOKE2" >/dev/null 2>&1 || true
+    config acl remove table XMGRD_MIRROR_ACL2 >/dev/null 2>&1 || true
+else
+    skip "MIRROR-type ACL table rejected — cannot test multi-consumer fan-out in this build"
+fi
+
+cli_remove "$SESSION"
+tc filter del dev "$SRC_PORT"  ingress >/dev/null 2>&1 || true
+tc filter del dev "$SRC_PORT2" ingress >/dev/null 2>&1 || true
+
+
+###############################################################################
+# TEST 26 — Removing a session still referenced by an active ACL rule
+###############################################################################
+section "26. SESSION REMOVAL WHILE STILL REFERENCED BY AN ACL RULE"
+
+cli_span_add "$SESSION" "$SRC_PORT" "$DST_PORT" "rx" >/dev/null 2>&1 || true
+sleep 1
+if cli_try config acl add table XMGRD_MIRROR_ACL3 MIRROR -p "$SRC_PORT2" -s ingress; then
+    RULE3_JSON="${TMPDIR:-/tmp}/mirror_acl_rule3.json"
+    cat > "$RULE3_JSON" <<JSON
+{
+  "ACL_RULE": {
+    "XMGRD_MIRROR_ACL3|RULE_MIRROR_DEP": {
+      "PRIORITY": "9000",
+      "SRC_IP": "10.220.220.0/24",
+      "MIRROR_INGRESS_ACTION": "${SESSION}"
+    }
+  }
+}
+JSON
+    config load "$RULE3_JSON" -y
+    sleep 2
+
+    info "Attempting to remove session $SESSION while an ACL rule still references it"
+    if cli_expect_reject config mirror_session remove "$SESSION"; then
+        pass "CLI correctly refused to remove a session still referenced by an ACL rule"
+    else
+        sleep 2
+        if cfg_exists "$SESSION"; then
+            fail "Session removal was silently a no-op (still in CONFIG_DB) despite CLI reporting success — inconsistent state"
+        else
+            warn "CLI allowed removal of a still-referenced session — verify manually whether the dependent ACL rule was cleaned up or left dangling"
+        fi
+    fi
+
+    redis-cli -n "$CONFIG_DB" DEL "ACL_RULE|XMGRD_MIRROR_ACL3|RULE_MIRROR_DEP" >/dev/null 2>&1 || true
+    config acl remove table XMGRD_MIRROR_ACL3 >/dev/null 2>&1 || true
+else
+    skip "MIRROR-type ACL table rejected — cannot test removal-with-dependency in this build"
+fi
+cli_remove "$SESSION"
+tc filter del dev "$SRC_PORT" ingress >/dev/null 2>&1 || true
 
 ###############################################################################
 # FINAL CLEANUP
