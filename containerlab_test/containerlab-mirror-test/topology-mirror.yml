@@ -1,0 +1,56 @@
+name: sonic-mirror-lab
+
+topology:
+  nodes:
+    sonic:
+      kind: sonic-vs
+      image: docker-sonic-vs:latest
+      privileged: true
+      exec:
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - ip link set eth4 up
+        - ip link set eth5 up
+
+    h1:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    h2:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    h3:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    # SPAN monitor: receives raw local-mirror copies. Deliberately NOT a VLAN
+    # member on the switch side -- a SPAN destination port must stay outside
+    # the bridge domain or mirrored frames loop back into the L2 topology.
+    mon:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    # ERSPAN collector: GRE remote mirror endpoint. Needs an L3 address --
+    # ERSPAN traffic is IP/GRE-encapsulated and routed, not bridged.
+    collector:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+  links:
+    - endpoints: ["sonic:eth1", "h1:eth1"]
+    - endpoints: ["sonic:eth2", "h2:eth1"]
+    - endpoints: ["sonic:eth3", "h3:eth1"]
+    - endpoints: ["sonic:eth4", "mon:eth1"]
+    - endpoints: ["sonic:eth5", "collector:eth1"]
