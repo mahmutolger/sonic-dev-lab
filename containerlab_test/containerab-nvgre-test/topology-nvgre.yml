@@ -1,0 +1,50 @@
+name: sonic-nvgre-lab
+
+topology:
+  nodes:
+    sonic:
+      kind: sonic-vs
+      image: docker-sonic-vs:latest
+      privileged: true
+      exec:
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - ip link set eth4 up
+
+    # VLAN 100 -- primary local NVGRE segment (VSID 5000 maps here).
+    h1:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    h2:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    # VLAN 200 -- second local segment, used only for the dual-VSID isolation
+    # case (VSID 6000 maps here instead).
+    h3:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    # Remote NVE peer: creates its own gretap device(s) to encapsulate/
+    # decapsulate NVGRE traffic toward the switch. Needs privileged to create
+    # gretap netdevs.
+    peer:
+      kind: linux
+      image: alpine:3.20
+      privileged: true
+      exec:
+        - ip link set eth1 up
+
+  links:
+    - endpoints: ["sonic:eth1", "h1:eth1"]
+    - endpoints: ["sonic:eth2", "h2:eth1"]
+    - endpoints: ["sonic:eth3", "h3:eth1"]
+    - endpoints: ["sonic:eth4", "peer:eth1"]
