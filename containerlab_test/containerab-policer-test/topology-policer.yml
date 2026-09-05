@@ -1,0 +1,36 @@
+name: sonic-policer-lab
+
+topology:
+  nodes:
+    sonic:
+      kind: sonic-vs
+      image: docker-sonic-vs:latest
+      privileged: true
+      exec:
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+
+    h1:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    h2:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+    # h3 stays unbound to any policer -- the scope/negative control.
+    h3:
+      kind: linux
+      image: alpine:3.20
+      exec:
+        - ip link set eth1 up
+
+  links:
+    - endpoints: ["sonic:eth1", "h1:eth1"]
+    - endpoints: ["sonic:eth2", "h2:eth1"]
+    - endpoints: ["sonic:eth3", "h3:eth1"]
