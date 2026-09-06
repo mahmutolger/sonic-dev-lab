@@ -44,6 +44,7 @@ case_01(){
     local before after
     before="$(queue_packets "$DST_IFACE" 1)"
     run_udp_flow "$H1" 10 1M 3 /tmp/q01.json
+    require_iperf_result /tmp/q01.json QOS-01
     sleep 1
     after="$(queue_packets "$DST_IFACE" 1)"
     echo "Queue 1 packets: before=$before after=$after"
@@ -62,6 +63,7 @@ case_02(){
     before1="$(queue_packets "$DST_IFACE" 1)"
     before2="$(queue_packets "$DST_IFACE" 2)"
     run_udp_flow "$H1" 46 1M 3 /tmp/q02.json
+    require_iperf_result /tmp/q02.json QOS-02
     sleep 1
     after1="$(queue_packets "$DST_IFACE" 1)"
     after2="$(queue_packets "$DST_IFACE" 2)"
@@ -83,6 +85,7 @@ case_03(){
     local before after
     before="$(queue_packets "$DST_IFACE" 3)"
     run_udp_flow "$H1" 10 1M 3 /tmp/q03.json
+    require_iperf_result /tmp/q03.json QOS-03
     sleep 1
     after="$(queue_packets "$DST_IFACE" 3)"
     echo "Queue 3 packets: before=$before after=$after"
@@ -104,9 +107,12 @@ case_04(){
         '/SCHEDULER={"SP_LOW":{"type":"STRICT","weight":"1"},"SP_HIGH":{"type":"STRICT","weight":"15"}}' \
         '/QUEUE={"'"$DST_IFACE"'|1":{"scheduler":"SP_LOW"},"'"$DST_IFACE"'|2":{"scheduler":"SP_HIGH"}}'
     apply_patch "$j"
-    run_udp_flow "$H1" 10 12M 6 /tmp/q04_low.json &
-    run_udp_flow "$H3" 20 12M 6 /tmp/q04_high.json &
+    docker exec -d "$H2" iperf3 -s -p 5202
+    run_udp_flow "$H1" 10 12M 6 /tmp/q04_low.json 5201 &
+    run_udp_flow "$H3" 20 12M 6 /tmp/q04_high.json 5202 &
     wait
+    require_iperf_result /tmp/q04_low.json QOS-04-low
+    require_iperf_result /tmp/q04_high.json QOS-04-high
     local low high
     low="$(iperf_throughput_mbps /tmp/q04_low.json)"
     high="$(iperf_throughput_mbps /tmp/q04_high.json)"
@@ -124,9 +130,12 @@ case_05(){
                      "/QUEUE/${DST_IFACE}|1/scheduler=\"WRR_1X\"" \
                      "/QUEUE/${DST_IFACE}|2/scheduler=\"WRR_3X\""
     apply_patch "$j"
-    run_udp_flow "$H1" 10 12M 6 /tmp/q05_1x.json &
-    run_udp_flow "$H3" 20 12M 6 /tmp/q05_3x.json &
+    docker exec -d "$H2" iperf3 -s -p 5202
+    run_udp_flow "$H1" 10 12M 6 /tmp/q05_1x.json 5201 &
+    run_udp_flow "$H3" 20 12M 6 /tmp/q05_3x.json 5202 &
     wait
+    require_iperf_result /tmp/q05_1x.json QOS-05-1x
+    require_iperf_result /tmp/q05_3x.json QOS-05-3x
     local t1 t3 ratio
     t1="$(iperf_throughput_mbps /tmp/q05_1x.json)"
     t3="$(iperf_throughput_mbps /tmp/q05_3x.json)"
@@ -154,6 +163,7 @@ case_06(){
         "/QUEUE/${DST_IFACE}|1/wred_profile=\"WRED_TIGHT\""
     apply_patch "$j"
     run_udp_flow "$H1" 10 30M 8 /tmp/q06.json
+    require_iperf_result /tmp/q06.json QOS-06
     local loss
     loss="$(jq -r '.end.sum_received.lost_percent // .end.sum.lost_percent // 0' /tmp/q06.json 2>/dev/null)"
     echo "Observed loss under WRED-profiled overload: ${loss}%"
@@ -185,6 +195,7 @@ case_07(){
     echo "--- pause counters on h2 before overload (informational, not asserted) ---"
     pause_frame_count "$H2"
     run_udp_flow "$H1" 24 30M 5 /tmp/q07.json
+    require_iperf_result /tmp/q07.json QOS-07
     echo "--- pause counters on h2 after overload (informational, not asserted) ---"
     pause_frame_count "$H2"
     echo "NOTE: no pass/fail assertion on pause frames themselves -- see case comment."

@@ -119,10 +119,24 @@ dscp_to_tos(){ echo $(( $1 * 4 )); }
 # writes JSON result to $outfile. Backgroundable via `&`.
 run_udp_flow(){
     local src="$1" dscp="$2" rate="$3" duration="$4" outfile="$5"
+    local port="${6:-5201}" rc
     local tos; tos="$(dscp_to_tos "$dscp")"
     # --get-server-output includes the receiver's summary so we can measure the
     # scheduler-limited rate, not the sender's offered rate.
-    docker exec "$src" iperf3 -c 10.0.0.2 -u -b "$rate" -t "$duration" -S "$tos" -J --get-server-output > "$outfile" 2>&1 || true
+    docker exec "$src" iperf3 -c 10.0.0.2 -p "$port" -u -b "$rate" -t "$duration" -S "$tos" -J --get-server-output > "$outfile" 2>&1
+    rc=$?
+    if (( rc != 0 )); then
+        printf '{"error":"iperf3 client command failed","exit_code":%d}\n' "$rc" > "$outfile"
+        return "$rc"
+    fi
+}
+
+require_iperf_result(){
+    local jsonfile="$1" label="$2"
+    if ! jq -e '(.error? == null) and (.end.sum_received.bits_per_second? != null)' "$jsonfile" >/dev/null 2>&1; then
+        fail "$label did not produce a valid receiver result: $(jq -c '{error, end_error:.end.error}' "$jsonfile" 2>/dev/null || printf 'invalid JSON')"
+        return 1
+    fi
 }
 
 iperf_throughput_mbps(){
