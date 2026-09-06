@@ -45,24 +45,46 @@ vsid_to_gre_key(){
 
 create_tunnel(){
     local name="$1" src_ip="$2"
-    sonic "config nvgre-tunnel add '$name' --src-ip '$src_ip'"
+    local out rc
+    out="$(sonic "config nvgre-tunnel add '$name' --src-ip '$src_ip' --dst-ip '$PEER_UNDERLAY_IP'" 2>&1)"; rc=$?
+    if (( rc != 0 )); then
+        echo "$out" >&2
+        fail "config nvgre-tunnel add '$name' failed (rc=$rc)"
+    fi
     sleep 1
 }
 
 delete_tunnel(){
     local name="$1"
-    sonic "config nvgre-tunnel remove '$name' >/dev/null 2>&1 || true"
+    local out rc
+    out="$(sonic "config nvgre-tunnel delete '$name'" 2>&1)"; rc=$?
+    if (( rc != 0 )); then
+        [[ "$out" == *"does not exist"* ]] && return 0
+        echo "$out" >&2
+        fail "config nvgre-tunnel delete '$name' failed (rc=$rc)"
+    fi
 }
 
 create_tunnel_map(){
     local tunnel="$1" map_name="$2" vlan_id="$3" vsid="$4"
-    sonic "config nvgre-tunnel-map add '$tunnel' '$map_name' --vlan-id '$vlan_id' --vsid '$vsid'"
+    local out rc
+    out="$(sonic "config nvgre-tunnel-map add '$tunnel' '$map_name' --vlan-id '$vlan_id' --vsid '$vsid'" 2>&1)"; rc=$?
+    if (( rc != 0 )); then
+        echo "$out" >&2
+        fail "config nvgre-tunnel-map add '$tunnel' '$map_name' failed (rc=$rc)"
+    fi
     sleep 1
 }
 
 delete_tunnel_map(){
     local tunnel="$1" map_name="$2"
-    sonic "config nvgre-tunnel-map remove '$tunnel' '$map_name' >/dev/null 2>&1 || true"
+    local out rc
+    out="$(sonic "config nvgre-tunnel-map delete '$tunnel' '$map_name'" 2>&1)"; rc=$?
+    if (( rc != 0 )); then
+        [[ "$out" == *"does not exist"* ]] && return 0
+        echo "$out" >&2
+        fail "config nvgre-tunnel-map delete '$tunnel' '$map_name' failed (rc=$rc)"
+    fi
 }
 
 show_nvgre_state(){
@@ -78,7 +100,9 @@ show_nvgre_state(){
 }
 
 gretap_device_exists(){
-    sonic "ip -d link show type gretap 2>/dev/null | grep -q gretap"
+    # Match only the daemon's hash-named devices (ng%08x), not the base-image
+    # placeholder `gretap0` that is always present.
+    sonic "ip -o link show type gretap 2>/dev/null | grep -qoE 'ng[0-9a-f]{8}'"
 }
 
 # ---------------------------------------------------------------------------
@@ -90,11 +114,26 @@ gretap_device_exists(){
 peer_create_gretap(){
     local devname="$1" vsid="$2" peer_ip_cidr="$3"
     local key; key="$(vsid_to_gre_key "$vsid")"
+    local ip="${peer_ip_cidr%/*}"          # e.g. 10.0.0.50
+    local subnet="${ip%.*}.0/24"           # test harness uses /24 host subnets
+    local tbl=$((1000 + vsid))             # unique policy-routing table per VSID
+    # Deterministic MAC so a delete/re-create keeps the same address (otherwise
+    # h1's ARP cache and the switch fdb hold a stale MAC and the recreated
+    # tunnel silently drops unicast replies).
+    local mac; mac=$(printf '02:00:00:%02x:%02x:%02x' $((vsid >> 16)) $(((vsid >> 8) & 0xff)) $((vsid & 0xff)))
     docker exec "$PEER" sh -lc "
         ip link del $devname 2>/dev/null || true
         ip link add $devname type gretap local $PEER_UNDERLAY_IP remote $SWITCH_UNDERLAY_IP key $key
+        ip link set $devname address $mac
         ip addr add $peer_ip_cidr dev $devname
         ip link set $devname up
+        # Source-based routing: two gretap devices can share a /24 subnet (e.g.
+        # gretap5000 and gretapUM both on 10.0.0.0/24), which makes the peer's
+        # reply path ambiguous. Force replies from this host's IP out its own
+        # gretap so they are encapsulated with the correct VSID key.
+        ip rule del from $ip/32 lookup $tbl 2>/dev/null || true
+        ip rule add from $ip/32 lookup $tbl pref $tbl
+        ip route replace $subnet dev $devname table $tbl
     "
     sleep 1
 }
@@ -111,6 +150,9 @@ cleanup_all(){
     delete_tunnel_map tunnel1 map1 || true
     delete_tunnel_map tunnel1 map2 || true
     delete_tunnel tunnel1 || true
+    # Drop the source-based-routing rules left by peer_create_gretap so a
+    # re-run starts from a clean routing policy.
+    docker exec "$PEER" sh -c 'for p in $(ip rule show | awk -F: "/^[0-9]+:/ && \$1 !~ /^(0|32766|32767)$/ {print \$1}"); do ip rule del pref $p 2>/dev/null; done' || true
 }
 
 # ---------------------------------------------------------------------------
@@ -122,8 +164,8 @@ assert_ping(){
     local rc
     docker exec "$src_container" ping -c 3 -W 1 "$dst_ip"
     rc=$?
-    if [[ "$expected" == "pass" && $rc -ne 0 ]]; then fail "Expected ping from $src_container to $dst_ip to PASS"; fi
-    if [[ "$expected" == "drop" && $rc -eq 0 ]]; then fail "Expected ping from $src_container to $dst_ip to FAIL (VSID/VLAN isolation)"; fi
+    if [[ "$expected" == "pass" && $rc -ne 0 ]]; then fail "Expected ping from $src_container to $dst_ip to PASS"; return 1; fi
+    if [[ "$expected" == "drop" && $rc -eq 0 ]]; then fail "Expected ping from $src_container to $dst_ip to FAIL (VSID/VLAN isolation)"; return 1; fi
 }
 
 assert_peer_ping(){
@@ -131,6 +173,6 @@ assert_peer_ping(){
     local rc
     docker exec "$PEER" sh -lc "ping -I $devname -c 3 -W 1 $dst_ip"
     rc=$?
-    if [[ "$expected" == "pass" && $rc -ne 0 ]]; then fail "Expected ping from peer's $devname to $dst_ip to PASS"; fi
-    if [[ "$expected" == "drop" && $rc -eq 0 ]]; then fail "Expected ping from peer's $devname to $dst_ip to FAIL"; fi
+    if [[ "$expected" == "pass" && $rc -ne 0 ]]; then fail "Expected ping from peer's $devname to $dst_ip to PASS"; return 1; fi
+    if [[ "$expected" == "drop" && $rc -eq 0 ]]; then fail "Expected ping from peer's $devname to $dst_ip to FAIL"; return 1; fi
 }

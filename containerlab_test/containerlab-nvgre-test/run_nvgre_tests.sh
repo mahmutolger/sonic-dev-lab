@@ -92,6 +92,9 @@ case_06(){
     # Full tunnel teardown: removing NVGRE_TUNNEL itself (not just a map)
     # must stop ALL VSIDs on it and tear down the kernel gretap device(s)
     # -- not just stop forwarding while a stale netdev lingers.
+    # Delete every map first: NVGRE_TUNNEL_MAP leafrefs NVGRE_TUNNEL, so the
+    # tunnel delete is rejected while any map still references it.
+    delete_tunnel_map tunnel1 map1
     delete_tunnel_map tunnel1 map2
     delete_tunnel tunnel1
     sleep 1
@@ -114,7 +117,7 @@ case_07(){
     if ! sonic "pgrep -x nvgretunnelmgrd >/dev/null 2>&1"; then
         echo "WARNING: nvgretunnelmgrd not found running under that name -- adjust process name below"
     fi
-    sonic "supervisorctl stop nvgretunnelmgrd || pkill -TERM -x nvgretunnelmgrd || true"
+    sonic "pkill -TERM -x nvgretunnelmgrd 2>/dev/null || true"
     sleep 2
 
     echo "--- daemon down: existing decap should still work (kernel gretap state persists) ---"
@@ -125,11 +128,19 @@ case_07(){
     create_tunnel_map tunnel1 map1 200 5000
 
     echo "--- restarting nvgretunnelmgrd, expecting the remap to converge ---"
-    sonic "supervisorctl start nvgretunnelmgrd || true"
+    # switchdev: nvgretunnelmgrd is not registered in supervisord, so start it
+    # directly (detached) rather than via supervisorctl.
+    docker exec -d "$SONIC" /usr/bin/nvgretunnelmgrd
     sleep 4
 
-    assert_ping "$H1" 10.0.0.50 drop
-    assert_ping "$H3" 10.0.0.50 pass
+    # The VSID 5000 host now lives on VLAN 200, so re-home its peer gretap to
+    # VLAN 200's subnet and verify reachability from h3 (VLAN 200) but not h1
+    # (VLAN 100).
+    peer_delete_gretap gretap5000
+    peer_create_gretap gretap5000 5000 10.1.0.50/24
+
+    assert_ping "$H1" 10.1.0.50 drop
+    assert_ping "$H3" 10.1.0.50 pass
 }
 
 case_08(){

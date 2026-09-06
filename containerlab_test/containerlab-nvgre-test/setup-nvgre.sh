@@ -44,6 +44,13 @@ docker exec "$PEER" ip addr flush dev eth1
 docker exec "$PEER" ip addr add 172.16.98.1/30 dev eth1
 docker exec "$PEER" ip link set eth1 up
 
+# VSID isolation: the peer simulates one remote host per VSID as separate
+# gretap devices sharing a single IP namespace. arp_ignore=1 makes the peer
+# answer ARP only on the interface that owns the target IP, so an unmapped
+# VSID's address (e.g. 10.0.0.60 on gretapUM) is not answered via the mapped
+# VSID's gretap (e.g. gretap5000) — which would otherwise leak traffic.
+docker exec "$PEER" sh -c 'sysctl -w net.ipv4.conf.all.arp_ignore=1 >/dev/null; sysctl -w net.ipv4.conf.default.arp_ignore=1 >/dev/null'
+
 log "Fixing stale DEVICE_METADATA switch_type (switch -> npu) for YANG validation"
 docker exec "$SONIC" bash -lc 'redis-cli -n 4 HSET "DEVICE_METADATA|localhost" switch_type npu >/dev/null'
 
