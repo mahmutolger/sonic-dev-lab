@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-09-19T19:17:45Z",
+  "overall": "FAIL",
+  "classification": "ENVIRONMENT PROBLEM",
+  "environment": {
+    "project": "my_switchdev_091926",
+    "sonic_version": "feature_switchdev.0-dirty-20260919.193818",
+    "kernel": "6.12.41+deb13-sonic-amd64",
+    "implementation": "sonic-stp stpd + stpmgrd",
+    "mode": "pvst",
+    "vlan": 100,
+    "hosts": []
+  },
+  "tests": [
+    {
+      "name": "STP operational state",
+      "status": "FAIL",
+      "classification": "ENVIRONMENT PROBLEM",
+      "measurements": {
+        "bpdu_packets_per_sampled_endpoint": 0,
+        "capture_seconds": 8
+      },
+      "reason": "Daemons run but stpctl provides no state, STP DB telemetry is empty, and no BPDUs were captured."
+    },
+    {
+      "name": "Root bridge election",
+      "status": "NOT EXECUTED",
+      "reason": "STP operational precondition failed."
+    },
+    {
+      "name": "Loop prevention",
+      "status": "NOT EXECUTED",
+      "reason": "Redundant link remained down because blocking could not be verified safely."
+    },
+    {
+      "name": "End-to-end switch SVI traffic",
+      "status": "PASS",
+      "measurements": {
+        "packets_per_remote_destination": 5,
+        "loss_percent": 0,
+        "average_rtt_ms_range": [
+          0.911,
+          5.221
+        ]
+      }
+    },
+    {
+      "name": "Host-to-host traffic",
+      "status": "SKIPPED",
+      "reason": "No host nodes exist in the discovered GNS3 topology."
+    },
+    {
+      "name": "Link failure convergence",
+      "status": "SKIPPED",
+      "reason": "No verified stable STP triangle."
+    },
+    {
+      "name": "Link recovery",
+      "status": "SKIPPED",
+      "reason": "Link-failure test was not run."
+    },
+    {
+      "name": "Root bridge failure",
+      "status": "SKIPPED",
+      "reason": "Root and loop prevention were not verified."
+    }
+  ],
+  "cleanup": {
+    "complete": true,
+    "timestamp": "2026-09-19T19:17:45Z",
+    "restored_state": "Ethernet0 and Ethernet4 down on all three switches",
+    "temporary_file_removed": "/var/log/stp_dmp.log"
+  },
+  "convergence_ms": null,
+  "traffic_recovery_ms": null
+}

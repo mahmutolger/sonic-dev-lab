@@ -1,0 +1,704 @@
+{
+  "timestamp": "2026-09-19T19:16:46.067621+00:00",
+  "nodes": {
+    "SONiCmy-switchdev-190926_2-3": [
+      {
+        "argv": [
+          "date",
+          "-u",
+          "+%Y-%m-%dT%H:%M:%S.%3NZ"
+        ],
+        "stdout": "2026-09-19T19:16:45.979Z\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.002640311000050133
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "docker",
+          "exec",
+          "stp",
+          "supervisorctl",
+          "status"
+        ],
+        "stdout": "rsyslogd                         RUNNING   pid 19, uptime 0:37:59\nstart.sh                         EXITED    Sep 19 06:38 PM\nstpd                             RUNNING   pid 25, uptime 0:37:58\nstpmgrd                          RUNNING   pid 27, uptime 0:37:57\n",
+        "stderr": "",
+        "returncode": 3,
+        "timeout": false,
+        "duration": 0.17459240600010162
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "timeout",
+          "5",
+          "docker",
+          "exec",
+          "stp",
+          "stpctl",
+          "all"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.06411688000025606
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "CONFIG_DB",
+          "KEYS",
+          "STP*"
+        ],
+        "stdout": "STP_VLAN|Vlan100\nSTP|GLOBAL\nSTP_PORT|Ethernet0\nSTP_PORT|Ethernet4\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.01288921900004425
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "STATE_DB",
+          "KEYS",
+          "*STP*"
+        ],
+        "stdout": "\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.014665006000086578
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "APPL_DB",
+          "KEYS",
+          "*STP*"
+        ],
+        "stdout": "\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.014351343999805977
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "Ethernet0"
+        ],
+        "stdout": "[{\"ifindex\":3,\"ifname\":\"Ethernet0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"fq_codel\",\"master\":\"Bridge\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0c:d3:27:ff:00:01\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.0014627900000050431
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "Ethernet4"
+        ],
+        "stdout": "[{\"ifindex\":4,\"ifname\":\"Ethernet4\",\"flags\":[\"BROADCAST\",\"MULTICAST\"],\"mtu\":9100,\"qdisc\":\"fq_codel\",\"master\":\"Bridge\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0c:d3:27:ff:00:02\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.0027556780000850267
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "addr",
+          "show",
+          "Vlan100"
+        ],
+        "stdout": "[{\"ifindex\":17,\"link\":\"Bridge\",\"ifname\":\"Vlan100\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"22:87:da:c3:4a:24\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.0.2.13\",\"prefixlen\":24,\"broadcast\":\"192.0.2.255\",\"scope\":\"global\",\"label\":\"Vlan100\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::2087:daff:fec3:4a24\",\"prefixlen\":64,\"scope\":\"link\",\"protocol\":\"kernel_ll\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.003991910999957327
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "/usr/sbin/bridge",
+          "-j",
+          "vlan",
+          "show"
+        ],
+        "stdout": "[{\"ifname\":\"Ethernet0\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"Ethernet4\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"docker0\",\"vlans\":[{\"vlan\":1,\"flags\":[\"PVID\",\"Egress Untagged\"]}]},{\"ifname\":\"Bridge\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"dummy\",\"vlans\":[{\"vlan\":1,\"flags\":[\"PVID\",\"Egress Untagged\"]}]}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.010656328999630205
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.11"
+        ],
+        "stdout": "PING 192.0.2.11 (192.0.2.11) from 192.0.2.13 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.11: icmp_seq=1 ttl=64 time=1.02 ms\n64 bytes from 192.0.2.11: icmp_seq=2 ttl=64 time=0.825 ms\n64 bytes from 192.0.2.11: icmp_seq=3 ttl=64 time=0.991 ms\n64 bytes from 192.0.2.11: icmp_seq=4 ttl=64 time=1.08 ms\n64 bytes from 192.0.2.11: icmp_seq=5 ttl=64 time=0.665 ms\n\n--- 192.0.2.11 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4008ms\nrtt min/avg/max/mdev = 0.665/0.917/1.084/0.152 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.012685527000031
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.12"
+        ],
+        "stdout": "PING 192.0.2.12 (192.0.2.12) from 192.0.2.13 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.12: icmp_seq=1 ttl=64 time=19.2 ms\n64 bytes from 192.0.2.12: icmp_seq=2 ttl=64 time=1.04 ms\n64 bytes from 192.0.2.12: icmp_seq=3 ttl=64 time=2.50 ms\n64 bytes from 192.0.2.12: icmp_seq=4 ttl=64 time=1.78 ms\n64 bytes from 192.0.2.12: icmp_seq=5 ttl=64 time=1.59 ms\n\n--- 192.0.2.12 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4005ms\nrtt min/avg/max/mdev = 1.036/5.221/19.200/7.005 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.009843352000189
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.13"
+        ],
+        "stdout": "PING 192.0.2.13 (192.0.2.13) from 192.0.2.13 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.13: icmp_seq=1 ttl=64 time=0.027 ms\n64 bytes from 192.0.2.13: icmp_seq=2 ttl=64 time=0.042 ms\n64 bytes from 192.0.2.13: icmp_seq=3 ttl=64 time=0.046 ms\n64 bytes from 192.0.2.13: icmp_seq=4 ttl=64 time=0.069 ms\n64 bytes from 192.0.2.13: icmp_seq=5 ttl=64 time=0.052 ms\n\n--- 192.0.2.13 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4096ms\nrtt min/avg/max/mdev = 0.027/0.047/0.069/0.013 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.098193540000011
+      },
+      {
+        "argv": [
+          "systemctl",
+          "--failed",
+          "--no-pager"
+        ],
+        "stdout": "  UNIT                     LOAD   ACTIVE SUB    DESCRIPTION\n\u25cf system-health.service    loaded failed failed SONiC system health monitor\n\u25cf watchdog-control.service loaded failed failed watchdog control service\n\nLegend: LOAD   \u2192 Reflects whether the unit definition was properly loaded.\n        ACTIVE \u2192 The high-level unit activation state, i.e. generalization of SUB.\n        SUB    \u2192 The low-level unit activation state, values depend on unit type.\n\n2 loaded units listed.\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.00395244699984687
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "timeout",
+          "8",
+          "tcpdump",
+          "-ni",
+          "Ethernet0",
+          "-c",
+          "3",
+          "-e",
+          "ether dst 01:00:0c:cc:cc:cd or ether dst 01:80:c2:00:00:00"
+        ],
+        "stdout": "\n",
+        "stderr": "tcpdump: verbose output suppressed, use -v[v]... for full protocol decode\nlistening on Ethernet0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n0 packets captured\n0 packets received by filter\n0 packets dropped by kernel\n",
+        "returncode": 124,
+        "timeout": false,
+        "duration": 8.034331046000261
+      }
+    ],
+    "SONiCmy-switchdev-190926_2-2": [
+      {
+        "argv": [
+          "date",
+          "-u",
+          "+%Y-%m-%dT%H:%M:%S.%3NZ"
+        ],
+        "stdout": "2026-09-19T19:16:46.112Z\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.002068042999781028
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "docker",
+          "exec",
+          "stp",
+          "supervisorctl",
+          "status"
+        ],
+        "stdout": "rsyslogd                         RUNNING   pid 18, uptime 0:38:25\nstart.sh                         EXITED    Sep 19 06:38 PM\nstpd                             RUNNING   pid 24, uptime 0:38:24\nstpmgrd                          RUNNING   pid 26, uptime 0:38:23\n",
+        "stderr": "",
+        "returncode": 3,
+        "timeout": false,
+        "duration": 0.17537052399984532
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "timeout",
+          "5",
+          "docker",
+          "exec",
+          "stp",
+          "stpctl",
+          "all"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.06932160599990311
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "CONFIG_DB",
+          "KEYS",
+          "STP*"
+        ],
+        "stdout": "STP|GLOBAL\nSTP_VLAN|Vlan100\nSTP_PORT|Ethernet4\nSTP_PORT|Ethernet0\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.013053977000254235
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "STATE_DB",
+          "KEYS",
+          "*STP*"
+        ],
+        "stdout": "\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.014193677999628562
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "APPL_DB",
+          "KEYS",
+          "*STP*"
+        ],
+        "stdout": "\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.01299881800014191
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "Ethernet0"
+        ],
+        "stdout": "[{\"ifindex\":3,\"ifname\":\"Ethernet0\",\"flags\":[\"BROADCAST\",\"MULTICAST\"],\"mtu\":9100,\"qdisc\":\"fq_codel\",\"master\":\"Bridge\",\"operstate\":\"DOWN\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0c:87:4e:1e:00:01\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.001474357000006421
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "Ethernet4"
+        ],
+        "stdout": "[{\"ifindex\":4,\"ifname\":\"Ethernet4\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"fq_codel\",\"master\":\"Bridge\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0c:87:4e:1e:00:02\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.001816216999941389
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "addr",
+          "show",
+          "Vlan100"
+        ],
+        "stdout": "[{\"ifindex\":17,\"link\":\"Bridge\",\"ifname\":\"Vlan100\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"22:6a:9e:c0:a6:c5\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.0.2.12\",\"prefixlen\":24,\"broadcast\":\"192.0.2.255\",\"scope\":\"global\",\"label\":\"Vlan100\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::206a:9eff:fec0:a6c5\",\"prefixlen\":64,\"scope\":\"link\",\"protocol\":\"kernel_ll\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.002950068999780342
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "/usr/sbin/bridge",
+          "-j",
+          "vlan",
+          "show"
+        ],
+        "stdout": "[{\"ifname\":\"Ethernet0\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"Ethernet4\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"docker0\",\"vlans\":[{\"vlan\":1,\"flags\":[\"PVID\",\"Egress Untagged\"]}]},{\"ifname\":\"Bridge\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"dummy\",\"vlans\":[{\"vlan\":1,\"flags\":[\"PVID\",\"Egress Untagged\"]}]}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.010067583999898488
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.11"
+        ],
+        "stdout": "PING 192.0.2.11 (192.0.2.11) from 192.0.2.12 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.11: icmp_seq=1 ttl=64 time=0.602 ms\n64 bytes from 192.0.2.11: icmp_seq=2 ttl=64 time=0.770 ms\n64 bytes from 192.0.2.11: icmp_seq=3 ttl=64 time=1.61 ms\n64 bytes from 192.0.2.11: icmp_seq=4 ttl=64 time=1.22 ms\n64 bytes from 192.0.2.11: icmp_seq=5 ttl=64 time=0.619 ms\n\n--- 192.0.2.11 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4058ms\nrtt min/avg/max/mdev = 0.602/0.964/1.614/0.393 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.062322480999683
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.12"
+        ],
+        "stdout": "PING 192.0.2.12 (192.0.2.12) from 192.0.2.12 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.12: icmp_seq=1 ttl=64 time=0.032 ms\n64 bytes from 192.0.2.12: icmp_seq=2 ttl=64 time=0.074 ms\n64 bytes from 192.0.2.12: icmp_seq=3 ttl=64 time=0.041 ms\n64 bytes from 192.0.2.12: icmp_seq=4 ttl=64 time=0.028 ms\n64 bytes from 192.0.2.12: icmp_seq=5 ttl=64 time=0.056 ms\n\n--- 192.0.2.12 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4079ms\nrtt min/avg/max/mdev = 0.028/0.046/0.074/0.016 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.082026091999978
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.13"
+        ],
+        "stdout": "PING 192.0.2.13 (192.0.2.13) from 192.0.2.12 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.13: icmp_seq=1 ttl=64 time=2.35 ms\n64 bytes from 192.0.2.13: icmp_seq=2 ttl=64 time=1.62 ms\n64 bytes from 192.0.2.13: icmp_seq=3 ttl=64 time=1.16 ms\n64 bytes from 192.0.2.13: icmp_seq=4 ttl=64 time=1.21 ms\n64 bytes from 192.0.2.13: icmp_seq=5 ttl=64 time=0.830 ms\n\n--- 192.0.2.13 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4006ms\nrtt min/avg/max/mdev = 0.830/1.435/2.350/0.521 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.007978487999935
+      },
+      {
+        "argv": [
+          "systemctl",
+          "--failed",
+          "--no-pager"
+        ],
+        "stdout": "  UNIT                     LOAD   ACTIVE SUB    DESCRIPTION\n\u25cf system-health.service    loaded failed failed SONiC system health monitor\n\u25cf watchdog-control.service loaded failed failed watchdog control service\n\nLegend: LOAD   \u2192 Reflects whether the unit definition was properly loaded.\n        ACTIVE \u2192 The high-level unit activation state, i.e. generalization of SUB.\n        SUB    \u2192 The low-level unit activation state, values depend on unit type.\n\n2 loaded units listed.\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.005530475000341539
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "timeout",
+          "8",
+          "tcpdump",
+          "-ni",
+          "Ethernet4",
+          "-c",
+          "3",
+          "-e",
+          "ether dst 01:00:0c:cc:cc:cd or ether dst 01:80:c2:00:00:00"
+        ],
+        "stdout": "\n",
+        "stderr": "tcpdump: verbose output suppressed, use -v[v]... for full protocol decode\nlistening on Ethernet4, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n0 packets captured\n0 packets received by filter\n0 packets dropped by kernel\n",
+        "returncode": 124,
+        "timeout": false,
+        "duration": 8.033708648999891
+      }
+    ],
+    "SONiCmy-switchdev-190926_2-1": [
+      {
+        "argv": [
+          "date",
+          "-u",
+          "+%Y-%m-%dT%H:%M:%S.%3NZ"
+        ],
+        "stdout": "2026-09-19T19:16:46.161Z\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.000882406000073388
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "docker",
+          "exec",
+          "stp",
+          "supervisorctl",
+          "status"
+        ],
+        "stdout": "rsyslogd                         RUNNING   pid 19, uptime 0:39:22\nstart.sh                         EXITED    Sep 19 06:37 PM\nstpd                             RUNNING   pid 25, uptime 0:39:21\nstpmgrd                          RUNNING   pid 197, uptime 0:26:15\n",
+        "stderr": "",
+        "returncode": 3,
+        "timeout": false,
+        "duration": 0.1524287369998092
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "timeout",
+          "5",
+          "docker",
+          "exec",
+          "stp",
+          "stpctl",
+          "all"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "returncode": 124,
+        "timeout": false,
+        "duration": 5.010194455000146
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "CONFIG_DB",
+          "KEYS",
+          "STP*"
+        ],
+        "stdout": "STP|GLOBAL\nSTP_PORT|Ethernet4\nSTP_PORT|Ethernet0\nSTP_VLAN|Vlan100\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.01524412700018729
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "STATE_DB",
+          "KEYS",
+          "*STP*"
+        ],
+        "stdout": "\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.013079392000236112
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "sonic-db-cli",
+          "APPL_DB",
+          "KEYS",
+          "*STP*"
+        ],
+        "stdout": "\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.012677237999923818
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "Ethernet0"
+        ],
+        "stdout": "[{\"ifindex\":3,\"ifname\":\"Ethernet0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"fq_codel\",\"master\":\"Bridge\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0c:29:1d:2b:00:01\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.0014637549998042232
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "link",
+          "show",
+          "Ethernet4"
+        ],
+        "stdout": "[{\"ifindex\":4,\"ifname\":\"Ethernet4\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"fq_codel\",\"master\":\"Bridge\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"0c:29:1d:2b:00:02\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.003076742999837734
+      },
+      {
+        "argv": [
+          "ip",
+          "-j",
+          "addr",
+          "show",
+          "Vlan100"
+        ],
+        "stdout": "[{\"ifindex\":17,\"link\":\"Bridge\",\"ifname\":\"Vlan100\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":9100,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"22:dd:de:b7:f0:40\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"192.0.2.11\",\"prefixlen\":24,\"broadcast\":\"192.0.2.255\",\"scope\":\"global\",\"label\":\"Vlan100\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::20dd:deff:feb7:f040\",\"prefixlen\":64,\"scope\":\"link\",\"protocol\":\"kernel_ll\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.003402800000003481
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "/usr/sbin/bridge",
+          "-j",
+          "vlan",
+          "show"
+        ],
+        "stdout": "[{\"ifname\":\"Ethernet0\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"Ethernet4\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"docker0\",\"vlans\":[{\"vlan\":1,\"flags\":[\"PVID\",\"Egress Untagged\"]}]},{\"ifname\":\"Bridge\",\"vlans\":[{\"vlan\":100}]},{\"ifname\":\"dummy\",\"vlans\":[{\"vlan\":1,\"flags\":[\"PVID\",\"Egress Untagged\"]}]}]\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.01141088900021714
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.11"
+        ],
+        "stdout": "PING 192.0.2.11 (192.0.2.11) from 192.0.2.11 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.11: icmp_seq=1 ttl=64 time=0.024 ms\n64 bytes from 192.0.2.11: icmp_seq=2 ttl=64 time=0.041 ms\n64 bytes from 192.0.2.11: icmp_seq=3 ttl=64 time=0.044 ms\n64 bytes from 192.0.2.11: icmp_seq=4 ttl=64 time=0.081 ms\n64 bytes from 192.0.2.11: icmp_seq=5 ttl=64 time=0.038 ms\n\n--- 192.0.2.11 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4086ms\nrtt min/avg/max/mdev = 0.024/0.045/0.081/0.019 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.089861380000002
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.12"
+        ],
+        "stdout": "PING 192.0.2.12 (192.0.2.12) from 192.0.2.11 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.12: icmp_seq=1 ttl=64 time=0.831 ms\n64 bytes from 192.0.2.12: icmp_seq=2 ttl=64 time=1.14 ms\n64 bytes from 192.0.2.12: icmp_seq=3 ttl=64 time=1.00 ms\n64 bytes from 192.0.2.12: icmp_seq=4 ttl=64 time=0.742 ms\n64 bytes from 192.0.2.12: icmp_seq=5 ttl=64 time=0.839 ms\n\n--- 192.0.2.12 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4012ms\nrtt min/avg/max/mdev = 0.742/0.911/1.144/0.143 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.015771221999785
+      },
+      {
+        "argv": [
+          "ping",
+          "-I",
+          "Vlan100",
+          "-c",
+          "5",
+          "-W",
+          "1",
+          "192.0.2.13"
+        ],
+        "stdout": "PING 192.0.2.13 (192.0.2.13) from 192.0.2.11 Vlan100: 56(84) bytes of data.\n64 bytes from 192.0.2.13: icmp_seq=1 ttl=64 time=1.01 ms\n64 bytes from 192.0.2.13: icmp_seq=2 ttl=64 time=0.782 ms\n64 bytes from 192.0.2.13: icmp_seq=3 ttl=64 time=0.780 ms\n64 bytes from 192.0.2.13: icmp_seq=4 ttl=64 time=1.30 ms\n64 bytes from 192.0.2.13: icmp_seq=5 ttl=64 time=0.964 ms\n\n--- 192.0.2.13 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 4047ms\nrtt min/avg/max/mdev = 0.780/0.968/1.304/0.192 ms\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 4.050438012000086
+      },
+      {
+        "argv": [
+          "systemctl",
+          "--failed",
+          "--no-pager"
+        ],
+        "stdout": "  UNIT                     LOAD   ACTIVE SUB    DESCRIPTION\n\u25cf system-health.service    loaded failed failed SONiC system health monitor\n\u25cf watchdog-control.service loaded failed failed watchdog control service\n\nLegend: LOAD   \u2192 Reflects whether the unit definition was properly loaded.\n        ACTIVE \u2192 The high-level unit activation state, i.e. generalization of SUB.\n        SUB    \u2192 The low-level unit activation state, values depend on unit type.\n\n2 loaded units listed.\n",
+        "stderr": "",
+        "returncode": 0,
+        "timeout": false,
+        "duration": 0.005719654000131413
+      },
+      {
+        "argv": [
+          "sudo",
+          "-n",
+          "timeout",
+          "8",
+          "tcpdump",
+          "-ni",
+          "Ethernet0",
+          "-c",
+          "3",
+          "-e",
+          "ether dst 01:00:0c:cc:cc:cd or ether dst 01:80:c2:00:00:00"
+        ],
+        "stdout": "\n",
+        "stderr": "tcpdump: verbose output suppressed, use -v[v]... for full protocol decode\nlistening on Ethernet0, link-type EN10MB (Ethernet), snapshot length 262144 bytes\n0 packets captured\n0 packets received by filter\n0 packets dropped by kernel\n",
+        "returncode": 124,
+        "timeout": false,
+        "duration": 8.036053032000382
+      }
+    ]
+  }
+}

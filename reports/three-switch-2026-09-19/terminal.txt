@@ -1,0 +1,535 @@
+Discovered triangle: SONiCmy-switchdev-190926-1, SONiCmy-switchdev-190926-2, SONiCmy-switchdev-190926-3
+SONiCmy-switchdev-190926-1: health evidence collected
+SONiCmy-switchdev-190926-2: health evidence collected
+SONiCmy-switchdev-190926-3: health evidence collected
+| Switch | Check | Status | Reason |
+| --- | --- | --- | --- |
+| topology | Topology provenance | WARN | Using saved/operator topology; confirm current cabling. Two-sided carrier alone does not prove peer identity |
+| SONiCmy-switchdev-190926-1 | Connection | PASS | Read-only SONiC probe returned hostname sonic |
+| SONiCmy-switchdev-190926-1 | Node running | PASS | Confirmed reachable execution |
+| SONiCmy-switchdev-190926-1 | SONiC identity | PASS | ---<br>build_version: 'feature_switchdev.0-dirty-20260917.213514'<br>debian_version: '13.6'<br>kernel_version: '6.12.41+deb13-sonic-amd64'<br>asic_type: vs<br>asic_subtype: 'vs'<br>commit_id: '2af129b13'<br>branch: 'feature/switchdev'<br>release: 'none'<br>build_date: Thu Sep 17 19:21:48 UTC 2026<br>build_number: 0<br>built_by: mahmut@mahmut-dr<br>libswsscommon: 1.0.0<br>sonic-ctrmgrd-rs: 1.0.0<br>sonic-host-services-rs: 1.0.0<br>sonic_utilities: 1.2<br>sonic_os_version: 13<br>secure_boot_image: 'no'<br> |
+| SONiCmy-switchdev-190926-1 | Tool ip | PASS | /usr/sbin/ip |
+| SONiCmy-switchdev-190926-1 | Tool bridge | PASS | /usr/sbin/bridge |
+| SONiCmy-switchdev-190926-1 | Tool tc | PASS | /usr/sbin/tc |
+| SONiCmy-switchdev-190926-1 | CONFIG_DB | PASS | reachable; size=228 |
+| SONiCmy-switchdev-190926-1 | STATE_DB | PASS | reachable; size=770 |
+| SONiCmy-switchdev-190926-1 | APPL_DB | PASS | reachable; size=3 |
+| SONiCmy-switchdev-190926-1 | APPL_DB use | PASS | {'stp_telemetry': [], 'lldp_metadata': ['LLDP_LOC_CHASSIS', 'LLDP_ENTRY_TABLE:Ethernet0', 'LLDP_ENTRY_TABLE:Ethernet4'], 'forwarding': [], 'other': []}; LLDP/STP telemetry is not automatically a bypass failure |
+| SONiCmy-switchdev-190926-1 | ASIC_DB | N/A | Size=0; static entries alone cannot prove active syncd |
+| SONiCmy-switchdev-190926-1 | Daemon aclmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon bgpcfgd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon bgpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon bgpmon | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon caclmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon chassis_db_init | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon dependent-startup | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon dialout | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon eventd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon eventdb | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon flushdb | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon fpmsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon gbsyncdmgrd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon gnmi-native | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon intfmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon intfsyncd | N/A | No intfsyncd required here; intfmgrd handles kernel interface configuration |
+| SONiCmy-switchdev-190926-1 | Daemon lldp-syncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon lldpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon lldpmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon mgmtd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon mirrormgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon mstpd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon nbrmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon neighsyncd | N/A | Omitted from current kernel-manager profile; nbrmgrd is required |
+| SONiCmy-switchdev-190926-1 | Daemon nvgretunnelmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon orchagent | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-1 | Daemon policermgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon portmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon portsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon qosmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon rebootbackend | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon redis | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon redis_bmp | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon rest-server | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon rsyslogd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon snmp-subagent | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon snmpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon start | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon staticd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon staticroutebfd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon stormond | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon stpd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon stpmgrd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon supervisor-proc-exit-listener | FAIL | Supervisor failure: [('swss', 'FATAL', 'Exited too quickly (process log may have details)')] |
+| SONiCmy-switchdev-190926-1 | Daemon swssconfig | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-1 | Daemon syncd | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-1 | Daemon teammgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon teamsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon tlm_teamd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon vlanmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon vrfmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon waitfor_lldp_ready | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Daemon zebra | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-1 | Daemon zsocket | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-1 | Container syncd | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 2229, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T08:44:22.949205316Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-1 | Container swss | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 1630, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T08:44:19.875190268Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-1 | Container database | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 880, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T08:44:13.758012701Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-1 | Host services | FAIL | system-health.service    loaded failed failed SONiC system health monitor<br>watchdog-control.service loaded failed failed watchdog control service |
+| SONiCmy-switchdev-190926-1 | Diagnostic show_interfaces | PASS | Command output retained |
+| SONiCmy-switchdev-190926-1 | Diagnostic lldp | PASS | Command output retained |
+| SONiCmy-switchdev-190926-1 | Kernel links | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-1 | Kernel addresses | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-1 | Kernel bridge_links | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-1 | Kernel vlans | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-1 | Kernel fdb | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-1 | Kernel qdiscs | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-1 | Mapping eth1 | PASS | CONFIG_DB PORT lanes matched live lanemap; existing netdevice verified |
+| SONiCmy-switchdev-190926-1 | Link eth1 | PASS | admin=up oper=up carrier=1 |
+| SONiCmy-switchdev-190926-1 | CONFIG/kernel eth1 | PASS | CONFIG admin/MTU=('up', '9100'); kernel=('up', 9100) |
+| SONiCmy-switchdev-190926-1 | PORT_TABLE eth1 | PASS | {'state': 'ok', 'netdev_oper_status': 'up', 'admin_status': 'up', 'mtu': '9100'} |
+| SONiCmy-switchdev-190926-1 | Bridge membership eth1 | FAIL | Master=None; triangle needs an existing L2 domain |
+| SONiCmy-switchdev-190926-1 | L2 port addressing eth1 | FAIL | Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.0', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet0', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}] |
+| SONiCmy-switchdev-190926-1 | IP intent eth1 | PASS | Missing kernel addresses: [] |
+| SONiCmy-switchdev-190926-1 | Mapping eth2 | PASS | CONFIG_DB PORT lanes matched live lanemap; existing netdevice verified |
+| SONiCmy-switchdev-190926-1 | Link eth2 | PASS | admin=up oper=up carrier=1 |
+| SONiCmy-switchdev-190926-1 | CONFIG/kernel eth2 | PASS | CONFIG admin/MTU=('up', '9100'); kernel=('up', 9100) |
+| SONiCmy-switchdev-190926-1 | PORT_TABLE eth2 | PASS | {'state': 'ok', 'netdev_oper_status': 'up', 'admin_status': 'up', 'mtu': '9100'} |
+| SONiCmy-switchdev-190926-1 | Bridge membership eth2 | FAIL | Master=None; triangle needs an existing L2 domain |
+| SONiCmy-switchdev-190926-1 | L2 port addressing eth2 | FAIL | Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.2', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet4', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}] |
+| SONiCmy-switchdev-190926-1 | IP intent eth2 | PASS | Missing kernel addresses: [] |
+| SONiCmy-switchdev-190926-1 | Unpopulated configured ports | WARN | ['Ethernet100', 'Ethernet104', 'Ethernet108', 'Ethernet112', 'Ethernet116', 'Ethernet120', 'Ethernet124', 'Ethernet36', 'Ethernet40', 'Ethernet44', 'Ethernet48', 'Ethernet52', 'Ethernet56', 'Ethernet60', 'Ethernet64', 'Ethernet68', 'Ethernet72', 'Ethernet76', 'Ethernet80', 'Ethernet84', 'Ethernet88', 'Ethernet92', 'Ethernet96']; outside discovered links |
+| SONiCmy-switchdev-190926-2 | Connection | PASS | Read-only SONiC probe returned hostname sonic |
+| SONiCmy-switchdev-190926-2 | Node running | PASS | Confirmed reachable execution |
+| SONiCmy-switchdev-190926-2 | SONiC identity | PASS | ---<br>build_version: 'feature_switchdev.0-dirty-20260917.213514'<br>debian_version: '13.6'<br>kernel_version: '6.12.41+deb13-sonic-amd64'<br>asic_type: vs<br>asic_subtype: 'vs'<br>commit_id: '2af129b13'<br>branch: 'feature/switchdev'<br>release: 'none'<br>build_date: Thu Sep 17 19:21:48 UTC 2026<br>build_number: 0<br>built_by: mahmut@mahmut-dr<br>libswsscommon: 1.0.0<br>sonic-ctrmgrd-rs: 1.0.0<br>sonic-host-services-rs: 1.0.0<br>sonic_utilities: 1.2<br>sonic_os_version: 13<br>secure_boot_image: 'no'<br> |
+| SONiCmy-switchdev-190926-2 | Tool ip | PASS | /usr/sbin/ip |
+| SONiCmy-switchdev-190926-2 | Tool bridge | PASS | /usr/sbin/bridge |
+| SONiCmy-switchdev-190926-2 | Tool tc | PASS | /usr/sbin/tc |
+| SONiCmy-switchdev-190926-2 | CONFIG_DB | PASS | reachable; size=228 |
+| SONiCmy-switchdev-190926-2 | STATE_DB | PASS | reachable; size=770 |
+| SONiCmy-switchdev-190926-2 | APPL_DB | PASS | reachable; size=3 |
+| SONiCmy-switchdev-190926-2 | APPL_DB use | PASS | {'stp_telemetry': [], 'lldp_metadata': ['LLDP_LOC_CHASSIS', 'LLDP_ENTRY_TABLE:Ethernet4', 'LLDP_ENTRY_TABLE:Ethernet0'], 'forwarding': [], 'other': []}; LLDP/STP telemetry is not automatically a bypass failure |
+| SONiCmy-switchdev-190926-2 | ASIC_DB | N/A | Size=0; static entries alone cannot prove active syncd |
+| SONiCmy-switchdev-190926-2 | Daemon aclmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon bgpcfgd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon bgpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon bgpmon | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon caclmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon chassis_db_init | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon dependent-startup | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon dialout | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon eventd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon eventdb | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon flushdb | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon fpmsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon gbsyncdmgrd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon gnmi-native | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon intfmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon intfsyncd | N/A | No intfsyncd required here; intfmgrd handles kernel interface configuration |
+| SONiCmy-switchdev-190926-2 | Daemon lldp-syncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon lldpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon lldpmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon mgmtd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon mirrormgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon mstpd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon nbrmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon neighsyncd | N/A | Omitted from current kernel-manager profile; nbrmgrd is required |
+| SONiCmy-switchdev-190926-2 | Daemon nvgretunnelmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon orchagent | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-2 | Daemon policermgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon portmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon portsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon qosmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon rebootbackend | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon redis | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon redis_bmp | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon rest-server | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon rsyslogd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon snmp-subagent | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon snmpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon start | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon staticd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon staticroutebfd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon stormond | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon stpd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon stpmgrd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon supervisor-proc-exit-listener | FAIL | Supervisor failure: [('swss', 'FATAL', 'Exited too quickly (process log may have details)')] |
+| SONiCmy-switchdev-190926-2 | Daemon swssconfig | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-2 | Daemon syncd | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-2 | Daemon teammgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon teamsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon tlm_teamd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon vlanmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon vrfmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon waitfor_lldp_ready | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Daemon zebra | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-2 | Daemon zsocket | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-2 | Container syncd | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 2234, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T08:44:33.60169785Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-2 | Container swss | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 1649, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T08:44:30.6199299Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-2 | Container database | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 887, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T08:44:24.174464154Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-2 | Host services | FAIL | system-health.service    loaded failed failed SONiC system health monitor<br>watchdog-control.service loaded failed failed watchdog control service |
+| SONiCmy-switchdev-190926-2 | Diagnostic show_interfaces | PASS | Command output retained |
+| SONiCmy-switchdev-190926-2 | Diagnostic lldp | PASS | Command output retained |
+| SONiCmy-switchdev-190926-2 | Kernel links | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-2 | Kernel addresses | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-2 | Kernel bridge_links | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-2 | Kernel vlans | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-2 | Kernel fdb | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-2 | Kernel qdiscs | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-2 | Mapping eth1 | PASS | CONFIG_DB PORT lanes matched live lanemap; existing netdevice verified |
+| SONiCmy-switchdev-190926-2 | Link eth1 | PASS | admin=up oper=up carrier=1 |
+| SONiCmy-switchdev-190926-2 | CONFIG/kernel eth1 | PASS | CONFIG admin/MTU=('up', '9100'); kernel=('up', 9100) |
+| SONiCmy-switchdev-190926-2 | PORT_TABLE eth1 | PASS | {'state': 'ok', 'netdev_oper_status': 'up', 'admin_status': 'up', 'mtu': '9100'} |
+| SONiCmy-switchdev-190926-2 | Bridge membership eth1 | FAIL | Master=None; triangle needs an existing L2 domain |
+| SONiCmy-switchdev-190926-2 | L2 port addressing eth1 | FAIL | Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.0', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet0', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}] |
+| SONiCmy-switchdev-190926-2 | IP intent eth1 | PASS | Missing kernel addresses: [] |
+| SONiCmy-switchdev-190926-2 | Mapping eth2 | PASS | CONFIG_DB PORT lanes matched live lanemap; existing netdevice verified |
+| SONiCmy-switchdev-190926-2 | Link eth2 | PASS | admin=up oper=up carrier=1 |
+| SONiCmy-switchdev-190926-2 | CONFIG/kernel eth2 | PASS | CONFIG admin/MTU=('up', '9100'); kernel=('up', 9100) |
+| SONiCmy-switchdev-190926-2 | PORT_TABLE eth2 | PASS | {'state': 'ok', 'netdev_oper_status': 'up', 'admin_status': 'up', 'mtu': '9100'} |
+| SONiCmy-switchdev-190926-2 | Bridge membership eth2 | FAIL | Master=None; triangle needs an existing L2 domain |
+| SONiCmy-switchdev-190926-2 | L2 port addressing eth2 | FAIL | Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.2', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet4', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}] |
+| SONiCmy-switchdev-190926-2 | IP intent eth2 | PASS | Missing kernel addresses: [] |
+| SONiCmy-switchdev-190926-2 | Unpopulated configured ports | WARN | ['Ethernet100', 'Ethernet104', 'Ethernet108', 'Ethernet112', 'Ethernet116', 'Ethernet120', 'Ethernet124', 'Ethernet36', 'Ethernet40', 'Ethernet44', 'Ethernet48', 'Ethernet52', 'Ethernet56', 'Ethernet60', 'Ethernet64', 'Ethernet68', 'Ethernet72', 'Ethernet76', 'Ethernet80', 'Ethernet84', 'Ethernet88', 'Ethernet92', 'Ethernet96']; outside discovered links |
+| SONiCmy-switchdev-190926-3 | Connection | PASS | Read-only SONiC probe returned hostname sonic |
+| SONiCmy-switchdev-190926-3 | Node running | PASS | Confirmed reachable execution |
+| SONiCmy-switchdev-190926-3 | SONiC identity | PASS | ---<br>build_version: 'feature_switchdev.0-dirty-20260917.213514'<br>debian_version: '13.6'<br>kernel_version: '6.12.41+deb13-sonic-amd64'<br>asic_type: vs<br>asic_subtype: 'vs'<br>commit_id: '2af129b13'<br>branch: 'feature/switchdev'<br>release: 'none'<br>build_date: Thu Sep 17 19:21:48 UTC 2026<br>build_number: 0<br>built_by: mahmut@mahmut-dr<br>libswsscommon: 1.0.0<br>sonic-ctrmgrd-rs: 1.0.0<br>sonic-host-services-rs: 1.0.0<br>sonic_utilities: 1.2<br>sonic_os_version: 13<br>secure_boot_image: 'no'<br> |
+| SONiCmy-switchdev-190926-3 | Tool ip | PASS | /usr/sbin/ip |
+| SONiCmy-switchdev-190926-3 | Tool bridge | PASS | /usr/sbin/bridge |
+| SONiCmy-switchdev-190926-3 | Tool tc | PASS | /usr/sbin/tc |
+| SONiCmy-switchdev-190926-3 | CONFIG_DB | PASS | reachable; size=228 |
+| SONiCmy-switchdev-190926-3 | STATE_DB | PASS | reachable; size=771 |
+| SONiCmy-switchdev-190926-3 | APPL_DB | PASS | reachable; size=3 |
+| SONiCmy-switchdev-190926-3 | APPL_DB use | PASS | {'stp_telemetry': [], 'lldp_metadata': ['LLDP_LOC_CHASSIS', 'LLDP_ENTRY_TABLE:Ethernet4', 'LLDP_ENTRY_TABLE:Ethernet0'], 'forwarding': [], 'other': []}; LLDP/STP telemetry is not automatically a bypass failure |
+| SONiCmy-switchdev-190926-3 | ASIC_DB | N/A | Size=0; static entries alone cannot prove active syncd |
+| SONiCmy-switchdev-190926-3 | Daemon aclmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon bgpcfgd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon bgpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon bgpmon | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon caclmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon chassis_db_init | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon dependent-startup | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon dialout | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon eventd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon eventdb | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon flushdb | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon fpmsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon gbsyncdmgrd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon gnmi-native | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon intfmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon intfsyncd | N/A | No intfsyncd required here; intfmgrd handles kernel interface configuration |
+| SONiCmy-switchdev-190926-3 | Daemon lldp-syncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon lldpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon lldpmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon mgmtd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon mirrormgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon mstpd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon nbrmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon neighsyncd | N/A | Omitted from current kernel-manager profile; nbrmgrd is required |
+| SONiCmy-switchdev-190926-3 | Daemon nvgretunnelmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon orchagent | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-3 | Daemon policermgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon portmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon portsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon qosmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon rebootbackend | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon redis | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon redis_bmp | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon rest-server | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon rsyslogd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon snmp-subagent | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon snmpd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon start | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon staticd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon staticroutebfd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon stormond | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon stpd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon stpmgrd | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon supervisor-proc-exit-listener | FAIL | Supervisor failure: [('swss', 'FATAL', 'Exited too quickly (process log may have details)')] |
+| SONiCmy-switchdev-190926-3 | Daemon swssconfig | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-3 | Daemon syncd | PASS | Expected disabled in switchdev mode |
+| SONiCmy-switchdev-190926-3 | Daemon teammgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon teamsyncd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon tlm_teamd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon vlanmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon vrfmgrd | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon waitfor_lldp_ready | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Daemon zebra | PASS | Process/supervisor observed |
+| SONiCmy-switchdev-190926-3 | Daemon zsocket | N/A | Not running; not required by this switchdev profile |
+| SONiCmy-switchdev-190926-3 | Container syncd | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 2240, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T09:07:56.326037105Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-3 | Container swss | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 1643, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T09:07:53.338983102Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-3 | Container database | PASS | state={'Status': 'running', 'Running': True, 'Paused': False, 'Restarting': False, 'OOMKilled': False, 'Dead': False, 'Pid': 890, 'ExitCode': 0, 'Error': '', 'StartedAt': '2026-09-19T09:07:47.150960697Z', 'FinishedAt': '0001-01-01T00:00:00Z'}; restarts=0 |
+| SONiCmy-switchdev-190926-3 | Host services | FAIL | system-health.service    loaded failed failed SONiC system health monitor<br>watchdog-control.service loaded failed failed watchdog control service |
+| SONiCmy-switchdev-190926-3 | Diagnostic show_interfaces | PASS | Command output retained |
+| SONiCmy-switchdev-190926-3 | Diagnostic lldp | PASS | Command output retained |
+| SONiCmy-switchdev-190926-3 | Kernel links | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-3 | Kernel addresses | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-3 | Kernel bridge_links | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-3 | Kernel vlans | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-3 | Kernel fdb | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-3 | Kernel qdiscs | PASS | Structured kernel evidence collected |
+| SONiCmy-switchdev-190926-3 | Mapping eth1 | PASS | CONFIG_DB PORT lanes matched live lanemap; existing netdevice verified |
+| SONiCmy-switchdev-190926-3 | Link eth1 | PASS | admin=up oper=up carrier=1 |
+| SONiCmy-switchdev-190926-3 | CONFIG/kernel eth1 | PASS | CONFIG admin/MTU=('up', '9100'); kernel=('up', 9100) |
+| SONiCmy-switchdev-190926-3 | PORT_TABLE eth1 | PASS | {'state': 'ok', 'netdev_oper_status': 'up', 'admin_status': 'up', 'mtu': '9100'} |
+| SONiCmy-switchdev-190926-3 | Bridge membership eth1 | FAIL | Master=None; triangle needs an existing L2 domain |
+| SONiCmy-switchdev-190926-3 | L2 port addressing eth1 | FAIL | Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.0', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet0', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}] |
+| SONiCmy-switchdev-190926-3 | IP intent eth1 | PASS | Missing kernel addresses: [] |
+| SONiCmy-switchdev-190926-3 | Mapping eth2 | PASS | CONFIG_DB PORT lanes matched live lanemap; existing netdevice verified |
+| SONiCmy-switchdev-190926-3 | Link eth2 | PASS | admin=up oper=up carrier=1 |
+| SONiCmy-switchdev-190926-3 | CONFIG/kernel eth2 | PASS | CONFIG admin/MTU=('up', '9100'); kernel=('up', 9100) |
+| SONiCmy-switchdev-190926-3 | PORT_TABLE eth2 | PASS | {'state': 'ok', 'netdev_oper_status': 'up', 'admin_status': 'up', 'mtu': '9100'} |
+| SONiCmy-switchdev-190926-3 | Bridge membership eth2 | FAIL | Master=None; triangle needs an existing L2 domain |
+| SONiCmy-switchdev-190926-3 | L2 port addressing eth2 | FAIL | Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.2', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet4', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}] |
+| SONiCmy-switchdev-190926-3 | IP intent eth2 | PASS | Missing kernel addresses: [] |
+| SONiCmy-switchdev-190926-3 | Unpopulated configured ports | WARN | ['Ethernet100', 'Ethernet104', 'Ethernet108', 'Ethernet112', 'Ethernet116', 'Ethernet120', 'Ethernet124', 'Ethernet36', 'Ethernet40', 'Ethernet44', 'Ethernet48', 'Ethernet52', 'Ethernet56', 'Ethernet60', 'Ethernet64', 'Ethernet68', 'Ethernet72', 'Ethernet76', 'Ethernet80', 'Ethernet84', 'Ethernet88', 'Ethernet92', 'Ethernet96']; outside discovered links |
+| topology | {'node': 'SONiCmy-switchdev-190926-1', 'port': 'eth1', 'adapter': 1} <-> {'node': 'SONiCmy-switchdev-190926-2', 'port': 'eth1', 'adapter': 1} | PASS | Both endpoints mapped, admin/oper/carrier UP |
+| SONiCmy-switchdev-190926-1 | LLDP peer eth1 | PASS | Observed chassis/port=('0c:08:41:9b:00:00', 'Ethernet0'); expected=('0c:08:41:9b:00:00', 'Ethernet0'); cached LLDP evidence |
+| SONiCmy-switchdev-190926-2 | LLDP peer eth1 | PASS | Observed chassis/port=('0c:96:43:22:00:00', 'Ethernet0'); expected=('0c:96:43:22:00:00', 'Ethernet0'); cached LLDP evidence |
+| topology | IPv4 duplicate | FAIL | {'node': 'SONiCmy-switchdev-190926-1', 'port': 'eth1', 'adapter': 1} / {'node': 'SONiCmy-switchdev-190926-2', 'port': 'eth1', 'adapter': 1}: {'10.0.0.0'} |
+| topology | {'node': 'SONiCmy-switchdev-190926-3', 'port': 'eth1', 'adapter': 1} <-> {'node': 'SONiCmy-switchdev-190926-2', 'port': 'eth2', 'adapter': 2} | PASS | Both endpoints mapped, admin/oper/carrier UP |
+| SONiCmy-switchdev-190926-3 | LLDP peer eth1 | PASS | Observed chassis/port=('0c:08:41:9b:00:00', 'Ethernet4'); expected=('0c:08:41:9b:00:00', 'Ethernet4'); cached LLDP evidence |
+| SONiCmy-switchdev-190926-2 | LLDP peer eth2 | PASS | Observed chassis/port=('0c:8f:b4:9a:00:00', 'Ethernet0'); expected=('0c:8f:b4:9a:00:00', 'Ethernet0'); cached LLDP evidence |
+| topology | {'node': 'SONiCmy-switchdev-190926-1', 'port': 'eth2', 'adapter': 2} <-> {'node': 'SONiCmy-switchdev-190926-3', 'port': 'eth2', 'adapter': 2} | PASS | Both endpoints mapped, admin/oper/carrier UP |
+| SONiCmy-switchdev-190926-1 | LLDP peer eth2 | PASS | Observed chassis/port=('0c:8f:b4:9a:00:00', 'Ethernet4'); expected=('0c:8f:b4:9a:00:00', 'Ethernet4'); cached LLDP evidence |
+| SONiCmy-switchdev-190926-3 | LLDP peer eth2 | PASS | Observed chassis/port=('0c:96:43:22:00:00', 'Ethernet4'); expected=('0c:96:43:22:00:00', 'Ethernet4'); cached LLDP evidence |
+| topology | IPv4 duplicate | FAIL | {'node': 'SONiCmy-switchdev-190926-1', 'port': 'eth2', 'adapter': 2} / {'node': 'SONiCmy-switchdev-190926-3', 'port': 'eth2', 'adapter': 2}: {'10.0.0.2'} |
+| topology | STP VLAN scope | FAIL | Common configured VLANs=[]; selected=None; specify --vlan when more than one domain exists |
+| SONiCmy-switchdev-190926-1 | Single L2 domain | FAIL | Loop-facing bridge masters={None} |
+| SONiCmy-switchdev-190926-2 | Single L2 domain | FAIL | Loop-facing bridge masters={None} |
+| SONiCmy-switchdev-190926-3 | Single L2 domain | FAIL | Loop-facing bridge masters={None} |
+| SONiCmy-switchdev-190926-1 | tc Ethernet0 ingress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-1 | tc Ethernet0 egress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-1 | tc Ethernet4 ingress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-1 | tc Ethernet4 egress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-2 | tc Ethernet0 ingress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-2 | tc Ethernet0 egress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-2 | tc Ethernet4 ingress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-2 | tc Ethernet4 egress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-3 | tc Ethernet0 ingress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-3 | tc Ethernet0 egress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-3 | tc Ethernet4 ingress | PASS | Kernel filters collected |
+| SONiCmy-switchdev-190926-3 | tc Ethernet4 egress | PASS | Kernel filters collected |
+
+SONiCmy-switchdev-190926-1 daemon health
+| Daemon | Expected | Actual | PID | Supervisor | Result |
+| --- | --- | --- | --- | --- | --- |
+| aclmgrd | RUNNING | RUNNING | [2923] | [["swss", "RUNNING", "pid 70, uptime 4:53:19"]] | PASS |
+| bgpcfgd | DISCOVERED/OPTIONAL | RUNNING | [3716] | [["bgp", "RUNNING", "pid 62, uptime 4:53:09"]] | PASS |
+| bgpd | DISCOVERED/OPTIONAL | RUNNING | [3714] | [["bgp", "RUNNING", "pid 60, uptime 4:53:09"]] | PASS |
+| bgpmon | DISCOVERED/OPTIONAL | RUNNING | [3717] | [["bgp", "RUNNING", "pid 63, uptime 4:53:09"]] | PASS |
+| caclmgrd | DISCOVERED/OPTIONAL | RUNNING | [1261] | [] | PASS |
+| chassis_db_init | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["pmon", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| dependent-startup | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["snmp", "EXITED", "Sep 19 08:49 AM"], ["mgmt-framework", "EXITED", "Sep 19 08:48 AM"], ["lldp", "EXITED", "Sep 19 08:49 AM"], ["eventd", "EXITED", "Sep 19 08:44 AM"], ["gbsyncd", "EXITED", "Sep 19 08:44 AM"], ["bgp", "EXITED", "Sep 19 08:44 AM"], ["gnmi", "EXITED", "Sep 19 08:44 AM"], ["radv", "EXITED", "Sep 19 08:44 AM"], ["syncd", "EXITED", "Sep 19 08:44 AM"], ["teamd", "EXITED", "Sep 19 08:44 AM"], ["sysmgr", "EXITED", "Sep 19 08:44 AM"], ["swss", "EXITED", "Sep 19 08:44 AM"], ["pmon", "EXITED", "Sep 19 08:44 AM"], ["database", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| dialout | DISCOVERED/OPTIONAL | RUNNING | [] | [["gnmi", "RUNNING", "pid 3478, uptime 4:53:15"]] | PASS |
+| eventd | DISCOVERED/OPTIONAL | RUNNING | [3698] | [["eventd", "RUNNING", "pid 29, uptime 4:53:09"]] | PASS |
+| eventdb | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["eventd", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| flushdb | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["database", "EXITED", "Sep 19 08:49 AM"]] | N/A |
+| fpmsyncd | DISCOVERED/OPTIONAL | RUNNING | [3718] | [["bgp", "RUNNING", "pid 64, uptime 4:53:09"]] | PASS |
+| gbsyncdmgrd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["gbsyncd", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| gnmi-native | DISCOVERED/OPTIONAL | RUNNING | [] | [["gnmi", "RUNNING", "pid 3225, uptime 4:53:17"]] | PASS |
+| intfmgrd | RUNNING | RUNNING | [2929] | [["swss", "RUNNING", "pid 71, uptime 4:53:19"]] | PASS |
+| intfsyncd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| lldp-syncd | DISCOVERED/OPTIONAL | RUNNING | [] | [["lldp", "RUNNING", "pid 36, uptime 4:48:52"]] | PASS |
+| lldpd | DISCOVERED/OPTIONAL | RUNNING | [7618, 7620] | [["lldp", "RUNNING", "pid 30, uptime 4:48:54"]] | PASS |
+| lldpmgrd | DISCOVERED/OPTIONAL | RUNNING | [] | [["lldp", "RUNNING", "pid 40, uptime 4:48:50"]] | PASS |
+| mgmtd | DISCOVERED/OPTIONAL | RUNNING | [3678] | [["bgp", "RUNNING", "pid 43, uptime 4:53:11"]] | PASS |
+| mirrormgrd | RUNNING | RUNNING | [2933] | [["swss", "RUNNING", "pid 72, uptime 4:53:19"]] | PASS |
+| mstpd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| nbrmgrd | RUNNING | RUNNING | [2944] | [["swss", "RUNNING", "pid 73, uptime 4:53:19"]] | PASS |
+| neighsyncd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| nvgretunnelmgrd | RUNNING | RUNNING | [2951] | [["swss", "RUNNING", "pid 76, uptime 4:53:19"]] | PASS |
+| orchagent | DISABLED | NOT RUNNING | [] | [] | PASS |
+| policermgrd | RUNNING | RUNNING | [2954] | [["swss", "RUNNING", "pid 78, uptime 4:53:18"]] | PASS |
+| portmgrd | RUNNING | RUNNING | [2958] | [["swss", "RUNNING", "pid 80, uptime 4:53:18"]] | PASS |
+| portsyncd | RUNNING | RUNNING | [7754] | [["swss", "RUNNING", "pid 244, uptime 4:48:40"]] | PASS |
+| qosmgrd | RUNNING | RUNNING | [2967] | [["swss", "RUNNING", "pid 81, uptime 4:53:18"]] | PASS |
+| rebootbackend | DISCOVERED/OPTIONAL | RUNNING | [2731] | [["sysmgr", "RUNNING", "pid 18, uptime 4:53:23"]] | PASS |
+| redis | DISCOVERED/OPTIONAL | RUNNING | [] | [["database", "RUNNING", "pid 44, uptime 4:53:38"]] | PASS |
+| redis_bmp | DISCOVERED/OPTIONAL | RUNNING | [] | [["database", "RUNNING", "pid 45, uptime 4:53:38"]] | PASS |
+| rest-server | DISCOVERED/OPTIONAL | RUNNING | [] | [["mgmt-framework", "RUNNING", "pid 21, uptime 4:48:57"]] | PASS |
+| rsyslogd | DISCOVERED/OPTIONAL | RUNNING | [1219, 2730, 2742, 2743, 2770, 2776, 2778, 2789, 3498, 3651, 3664, 3669, 7567, 7572, 7612] | [["snmp", "RUNNING", "pid 25, uptime 4:48:55"], ["mgmt-framework", "RUNNING", "pid 16, uptime 4:48:57"], ["lldp", "RUNNING", "pid 20, uptime 4:48:57"], ["eventd", "RUNNING", "pid 23, uptime 4:53:11"], ["gbsyncd", "RUNNING", "pid 17, uptime 4:53:12"], ["bgp", "RUNNING", "pid 38, uptime 4:53:12"], ["gnmi", "RUNNING", "pid 2776, uptime 4:53:22"], ["radv", "RUNNING", "pid 22, uptime 4:53:21"], ["syncd", "RUNNING", "pid 17, uptime 4:53:23"], ["teamd", "RUNNING", "pid 22, uptime 4:53:22"], ["sysmgr", "RUNNING", "pid 17, uptime 4:53:23"], ["swss", "RUNNING", "pid 62, uptime 4:53:23"], ["pmon", "RUNNING", "pid 25, uptime 4:53:23"], ["database", "RUNNING", "pid 95, uptime 4:53:36"]] | PASS |
+| snmp-subagent | DISCOVERED/OPTIONAL | RUNNING | [] | [["snmp", "RUNNING", "pid 31, uptime 4:48:52"]] | PASS |
+| snmpd | DISCOVERED/OPTIONAL | RUNNING | [7617] | [["snmp", "RUNNING", "pid 30, uptime 4:48:54"]] | PASS |
+| start | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["snmp", "EXITED", "Sep 19 08:48 AM"], ["mgmt-framework", "EXITED", "Sep 19 08:48 AM"], ["lldp", "EXITED", "Sep 19 08:48 AM"], ["eventd", "EXITED", "Sep 19 08:44 AM"], ["gbsyncd", "EXITED", "Sep 19 08:44 AM"], ["gnmi", "EXITED", "Sep 19 08:44 AM"], ["radv", "EXITED", "Sep 19 08:44 AM"], ["teamd", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| staticd | DISCOVERED/OPTIONAL | RUNNING | [3713] | [["bgp", "RUNNING", "pid 59, uptime 4:53:09"]] | PASS |
+| staticroutebfd | DISCOVERED/OPTIONAL | RUNNING | [3719] | [["bgp", "RUNNING", "pid 65, uptime 4:53:09"]] | PASS |
+| stormond | DISCOVERED/OPTIONAL | RUNNING | [2815] | [["pmon", "RUNNING", "pid 31, uptime 4:53:21"]] | PASS |
+| stpd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| stpmgrd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| supervisor-proc-exit-listener | DISCOVERED/OPTIONAL | RUNNING | [] | [["snmp", "RUNNING", "pid 16, uptime 4:48:56"], ["lldp", "RUNNING", "pid 17, uptime 4:48:58"], ["eventd", "RUNNING", "pid 20, uptime 4:53:12"], ["gbsyncd", "RUNNING", "pid 14, uptime 4:53:13"], ["bgp", "RUNNING", "pid 35, uptime 4:53:13"], ["gnmi", "RUNNING", "pid 2753, uptime 4:53:23"], ["radv", "RUNNING", "pid 17, uptime 4:53:23"], ["syncd", "RUNNING", "pid 14, uptime 4:53:25"], ["teamd", "RUNNING", "pid 16, uptime 4:53:23"], ["sysmgr", "RUNNING", "pid 14, uptime 4:53:25"], ["swss", "FATAL", "Exited too quickly (process log may have details)"], ["pmon", "RUNNING", "pid 22, uptime 4:53:24"], ["database", "RUNNING", "pid 94, uptime 4:53:36"]] | FAIL |
+| swssconfig | DISABLED | NOT RUNNING | [] | [] | PASS |
+| syncd | DISABLED | NOT RUNNING | [] | [] | PASS |
+| teammgrd | DISCOVERED/OPTIONAL | RUNNING | [2785] | [["teamd", "RUNNING", "pid 27, uptime 4:53:22"]] | PASS |
+| teamsyncd | DISCOVERED/OPTIONAL | RUNNING | [2825] | [["teamd", "RUNNING", "pid 31, uptime 4:53:20"]] | PASS |
+| tlm_teamd | DISCOVERED/OPTIONAL | RUNNING | [2786] | [["teamd", "RUNNING", "pid 28, uptime 4:53:22"]] | PASS |
+| vlanmgrd | RUNNING | RUNNING | [2987] | [["swss", "RUNNING", "pid 84, uptime 4:53:18"]] | PASS |
+| vrfmgrd | RUNNING | RUNNING | [2997] | [["swss", "RUNNING", "pid 85, uptime 4:53:18"]] | PASS |
+| waitfor_lldp_ready | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["lldp", "EXITED", "Sep 19 08:48 AM"]] | N/A |
+| zebra | DISCOVERED/OPTIONAL | RUNNING | [3679] | [["bgp", "RUNNING", "pid 44, uptime 4:53:11"]] | PASS |
+| zsocket | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["bgp", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+
+SONiCmy-switchdev-190926-2 daemon health
+| Daemon | Expected | Actual | PID | Supervisor | Result |
+| --- | --- | --- | --- | --- | --- |
+| aclmgrd | RUNNING | RUNNING | [2949] | [["swss", "RUNNING", "pid 70, uptime 4:53:08"]] | PASS |
+| bgpcfgd | DISCOVERED/OPTIONAL | RUNNING | [3707] | [["bgp", "RUNNING", "pid 62, uptime 4:52:59"]] | PASS |
+| bgpd | DISCOVERED/OPTIONAL | RUNNING | [3705] | [["bgp", "RUNNING", "pid 60, uptime 4:52:59"]] | PASS |
+| bgpmon | DISCOVERED/OPTIONAL | RUNNING | [3708] | [["bgp", "RUNNING", "pid 63, uptime 4:52:59"]] | PASS |
+| caclmgrd | DISCOVERED/OPTIONAL | RUNNING | [1273] | [] | PASS |
+| chassis_db_init | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["pmon", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| dependent-startup | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["snmp", "EXITED", "Sep 19 08:49 AM"], ["mgmt-framework", "EXITED", "Sep 19 08:49 AM"], ["lldp", "EXITED", "Sep 19 08:49 AM"], ["eventd", "EXITED", "Sep 19 08:44 AM"], ["gbsyncd", "EXITED", "Sep 19 08:44 AM"], ["bgp", "EXITED", "Sep 19 08:44 AM"], ["radv", "EXITED", "Sep 19 08:44 AM"], ["gnmi", "EXITED", "Sep 19 08:44 AM"], ["syncd", "EXITED", "Sep 19 08:44 AM"], ["teamd", "EXITED", "Sep 19 08:44 AM"], ["sysmgr", "EXITED", "Sep 19 08:44 AM"], ["swss", "EXITED", "Sep 19 08:44 AM"], ["pmon", "EXITED", "Sep 19 08:44 AM"], ["database", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| dialout | DISCOVERED/OPTIONAL | RUNNING | [] | [["gnmi", "RUNNING", "pid 3435, uptime 4:53:06"]] | PASS |
+| eventd | DISCOVERED/OPTIONAL | RUNNING | [3687] | [["eventd", "RUNNING", "pid 31, uptime 4:52:59"]] | PASS |
+| eventdb | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["eventd", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| flushdb | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["database", "EXITED", "Sep 19 08:49 AM"]] | N/A |
+| fpmsyncd | DISCOVERED/OPTIONAL | RUNNING | [3709] | [["bgp", "RUNNING", "pid 64, uptime 4:52:59"]] | PASS |
+| gbsyncdmgrd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["gbsyncd", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| gnmi-native | DISCOVERED/OPTIONAL | RUNNING | [] | [["gnmi", "RUNNING", "pid 3037, uptime 4:53:08"]] | PASS |
+| intfmgrd | RUNNING | RUNNING | [2953] | [["swss", "RUNNING", "pid 71, uptime 4:53:08"]] | PASS |
+| intfsyncd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| lldp-syncd | DISCOVERED/OPTIONAL | RUNNING | [] | [["lldp", "RUNNING", "pid 35, uptime 4:48:11"]] | PASS |
+| lldpd | DISCOVERED/OPTIONAL | RUNNING | [7567, 7569] | [["lldp", "RUNNING", "pid 29, uptime 4:48:13"]] | PASS |
+| lldpmgrd | DISCOVERED/OPTIONAL | RUNNING | [] | [["lldp", "RUNNING", "pid 39, uptime 4:48:09"]] | PASS |
+| mgmtd | DISCOVERED/OPTIONAL | RUNNING | [3665] | [["bgp", "RUNNING", "pid 43, uptime 4:53:02"]] | PASS |
+| mirrormgrd | RUNNING | RUNNING | [2958] | [["swss", "RUNNING", "pid 72, uptime 4:53:08"]] | PASS |
+| mstpd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| nbrmgrd | RUNNING | RUNNING | [2959] | [["swss", "RUNNING", "pid 73, uptime 4:53:08"]] | PASS |
+| neighsyncd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| nvgretunnelmgrd | RUNNING | RUNNING | [2961] | [["swss", "RUNNING", "pid 74, uptime 4:53:08"]] | PASS |
+| orchagent | DISABLED | NOT RUNNING | [] | [] | PASS |
+| policermgrd | RUNNING | RUNNING | [2970] | [["swss", "RUNNING", "pid 77, uptime 4:53:08"]] | PASS |
+| portmgrd | RUNNING | RUNNING | [2998] | [["swss", "RUNNING", "pid 79, uptime 4:53:08"]] | PASS |
+| portsyncd | RUNNING | RUNNING | [2808] | [["swss", "RUNNING", "pid 68, uptime 4:53:10"]] | PASS |
+| qosmgrd | RUNNING | RUNNING | [3013] | [["swss", "RUNNING", "pid 82, uptime 4:53:08"]] | PASS |
+| rebootbackend | DISCOVERED/OPTIONAL | RUNNING | [2747] | [["sysmgr", "RUNNING", "pid 18, uptime 4:53:13"]] | PASS |
+| redis | DISCOVERED/OPTIONAL | RUNNING | [] | [["database", "RUNNING", "pid 44, uptime 4:53:27"]] | PASS |
+| redis_bmp | DISCOVERED/OPTIONAL | RUNNING | [] | [["database", "RUNNING", "pid 45, uptime 4:53:27"]] | PASS |
+| rest-server | DISCOVERED/OPTIONAL | RUNNING | [] | [["mgmt-framework", "RUNNING", "pid 21, uptime 4:48:17"]] | PASS |
+| rsyslogd | DISCOVERED/OPTIONAL | RUNNING | [1230, 2746, 2754, 2759, 2782, 2788, 2793, 2802, 3536, 3642, 3651, 3656, 7516, 7521, 7560] | [["snmp", "RUNNING", "pid 25, uptime 4:48:15"], ["mgmt-framework", "RUNNING", "pid 16, uptime 4:48:17"], ["lldp", "RUNNING", "pid 19, uptime 4:48:17"], ["eventd", "RUNNING", "pid 24, uptime 4:53:01"], ["gbsyncd", "RUNNING", "pid 17, uptime 4:53:02"], ["bgp", "RUNNING", "pid 38, uptime 4:53:02"], ["radv", "RUNNING", "pid 23, uptime 4:53:11"], ["gnmi", "RUNNING", "pid 2788, uptime 4:53:11"], ["syncd", "RUNNING", "pid 17, uptime 4:53:12"], ["teamd", "RUNNING", "pid 21, uptime 4:53:11"], ["sysmgr", "RUNNING", "pid 17, uptime 4:53:13"], ["swss", "RUNNING", "pid 62, uptime 4:53:13"], ["pmon", "RUNNING", "pid 25, uptime 4:53:13"], ["database", "RUNNING", "pid 95, uptime 4:53:26"]] | PASS |
+| snmp-subagent | DISCOVERED/OPTIONAL | RUNNING | [] | [["snmp", "RUNNING", "pid 31, uptime 4:48:13"]] | PASS |
+| snmpd | DISCOVERED/OPTIONAL | RUNNING | [7565] | [["snmp", "RUNNING", "pid 30, uptime 4:48:15"]] | PASS |
+| start | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["snmp", "EXITED", "Sep 19 08:49 AM"], ["mgmt-framework", "EXITED", "Sep 19 08:49 AM"], ["lldp", "EXITED", "Sep 19 08:49 AM"], ["eventd", "EXITED", "Sep 19 08:44 AM"], ["gbsyncd", "EXITED", "Sep 19 08:44 AM"], ["radv", "EXITED", "Sep 19 08:44 AM"], ["gnmi", "EXITED", "Sep 19 08:44 AM"], ["teamd", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+| staticd | DISCOVERED/OPTIONAL | RUNNING | [3704] | [["bgp", "RUNNING", "pid 59, uptime 4:52:59"]] | PASS |
+| staticroutebfd | DISCOVERED/OPTIONAL | RUNNING | [3710] | [["bgp", "RUNNING", "pid 65, uptime 4:52:59"]] | PASS |
+| stormond | DISCOVERED/OPTIONAL | RUNNING | [2812] | [["pmon", "RUNNING", "pid 31, uptime 4:53:10"]] | PASS |
+| stpd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| stpmgrd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| supervisor-proc-exit-listener | DISCOVERED/OPTIONAL | RUNNING | [] | [["snmp", "RUNNING", "pid 16, uptime 4:48:16"], ["lldp", "RUNNING", "pid 16, uptime 4:48:18"], ["eventd", "RUNNING", "pid 21, uptime 4:53:02"], ["gbsyncd", "RUNNING", "pid 14, uptime 4:53:03"], ["bgp", "RUNNING", "pid 35, uptime 4:53:03"], ["radv", "RUNNING", "pid 18, uptime 4:53:12"], ["gnmi", "RUNNING", "pid 2765, uptime 4:53:12"], ["syncd", "RUNNING", "pid 14, uptime 4:53:14"], ["teamd", "RUNNING", "pid 15, uptime 4:53:12"], ["sysmgr", "RUNNING", "pid 14, uptime 4:53:14"], ["swss", "FATAL", "Exited too quickly (process log may have details)"], ["pmon", "RUNNING", "pid 22, uptime 4:53:14"], ["database", "RUNNING", "pid 94, uptime 4:53:26"]] | FAIL |
+| swssconfig | DISABLED | NOT RUNNING | [] | [] | PASS |
+| syncd | DISABLED | NOT RUNNING | [] | [] | PASS |
+| teammgrd | DISCOVERED/OPTIONAL | RUNNING | [2798] | [["teamd", "RUNNING", "pid 26, uptime 4:53:11"]] | PASS |
+| teamsyncd | DISCOVERED/OPTIONAL | RUNNING | [2838] | [["teamd", "RUNNING", "pid 30, uptime 4:53:09"]] | PASS |
+| tlm_teamd | DISCOVERED/OPTIONAL | RUNNING | [2799] | [["teamd", "RUNNING", "pid 27, uptime 4:53:11"]] | PASS |
+| vlanmgrd | RUNNING | RUNNING | [3016] | [["swss", "RUNNING", "pid 84, uptime 4:53:08"]] | PASS |
+| vrfmgrd | RUNNING | RUNNING | [3018] | [["swss", "RUNNING", "pid 86, uptime 4:53:08"]] | PASS |
+| waitfor_lldp_ready | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["lldp", "EXITED", "Sep 19 08:49 AM"]] | N/A |
+| zebra | DISCOVERED/OPTIONAL | RUNNING | [3666] | [["bgp", "RUNNING", "pid 44, uptime 4:53:02"]] | PASS |
+| zsocket | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["bgp", "EXITED", "Sep 19 08:44 AM"]] | N/A |
+
+SONiCmy-switchdev-190926-3 daemon health
+| Daemon | Expected | Actual | PID | Supervisor | Result |
+| --- | --- | --- | --- | --- | --- |
+| aclmgrd | RUNNING | RUNNING | [2928] | [["swss", "RUNNING", "pid 70, uptime 4:29:47"]] | PASS |
+| bgpcfgd | DISCOVERED/OPTIONAL | RUNNING | [3744] | [["bgp", "RUNNING", "pid 62, uptime 4:29:36"]] | PASS |
+| bgpd | DISCOVERED/OPTIONAL | RUNNING | [3742] | [["bgp", "RUNNING", "pid 60, uptime 4:29:36"]] | PASS |
+| bgpmon | DISCOVERED/OPTIONAL | RUNNING | [3745] | [["bgp", "RUNNING", "pid 63, uptime 4:29:36"]] | PASS |
+| caclmgrd | DISCOVERED/OPTIONAL | RUNNING | [1280] | [] | PASS |
+| chassis_db_init | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["pmon", "EXITED", "Sep 19 09:08 AM"]] | N/A |
+| dependent-startup | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["snmp", "EXITED", "Sep 19 09:12 AM"], ["mgmt-framework", "EXITED", "Sep 19 09:12 AM"], ["lldp", "EXITED", "Sep 19 09:12 AM"], ["eventd", "EXITED", "Sep 19 09:08 AM"], ["gbsyncd", "EXITED", "Sep 19 09:08 AM"], ["bgp", "EXITED", "Sep 19 09:08 AM"], ["gnmi", "EXITED", "Sep 19 09:08 AM"], ["radv", "EXITED", "Sep 19 09:08 AM"], ["syncd", "EXITED", "Sep 19 09:08 AM"], ["teamd", "EXITED", "Sep 19 09:08 AM"], ["sysmgr", "EXITED", "Sep 19 09:08 AM"], ["swss", "EXITED", "Sep 19 09:08 AM"], ["pmon", "EXITED", "Sep 19 09:08 AM"], ["database", "EXITED", "Sep 19 09:07 AM"]] | N/A |
+| dialout | DISCOVERED/OPTIONAL | RUNNING | [] | [["gnmi", "RUNNING", "pid 3508, uptime 4:29:42"]] | PASS |
+| eventd | DISCOVERED/OPTIONAL | RUNNING | [3726] | [["eventd", "RUNNING", "pid 30, uptime 4:29:36"]] | PASS |
+| eventdb | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["eventd", "EXITED", "Sep 19 09:08 AM"]] | N/A |
+| flushdb | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["database", "EXITED", "Sep 19 09:12 AM"]] | N/A |
+| fpmsyncd | DISCOVERED/OPTIONAL | RUNNING | [3746] | [["bgp", "RUNNING", "pid 64, uptime 4:29:36"]] | PASS |
+| gbsyncdmgrd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["gbsyncd", "EXITED", "Sep 19 09:08 AM"]] | N/A |
+| gnmi-native | DISCOVERED/OPTIONAL | RUNNING | [] | [["gnmi", "RUNNING", "pid 3291, uptime 4:29:44"]] | PASS |
+| intfmgrd | RUNNING | RUNNING | [2933] | [["swss", "RUNNING", "pid 71, uptime 4:29:47"]] | PASS |
+| intfsyncd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| lldp-syncd | DISCOVERED/OPTIONAL | RUNNING | [] | [["lldp", "RUNNING", "pid 35, uptime 4:25:30"]] | PASS |
+| lldpd | DISCOVERED/OPTIONAL | RUNNING | [7408, 7410] | [["lldp", "RUNNING", "pid 29, uptime 4:25:32"]] | PASS |
+| lldpmgrd | DISCOVERED/OPTIONAL | RUNNING | [] | [["lldp", "RUNNING", "pid 39, uptime 4:25:28"]] | PASS |
+| mgmtd | DISCOVERED/OPTIONAL | RUNNING | [3678] | [["bgp", "RUNNING", "pid 43, uptime 4:29:38"]] | PASS |
+| mirrormgrd | RUNNING | RUNNING | [2937] | [["swss", "RUNNING", "pid 72, uptime 4:29:47"]] | PASS |
+| mstpd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| nbrmgrd | RUNNING | RUNNING | [2947] | [["swss", "RUNNING", "pid 74, uptime 4:29:46"]] | PASS |
+| neighsyncd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| nvgretunnelmgrd | RUNNING | RUNNING | [2955] | [["swss", "RUNNING", "pid 75, uptime 4:29:46"]] | PASS |
+| orchagent | DISABLED | NOT RUNNING | [] | [] | PASS |
+| policermgrd | RUNNING | RUNNING | [2958] | [["swss", "RUNNING", "pid 77, uptime 4:29:46"]] | PASS |
+| portmgrd | RUNNING | RUNNING | [2965] | [["swss", "RUNNING", "pid 79, uptime 4:29:46"]] | PASS |
+| portsyncd | RUNNING | RUNNING | [2800] | [["swss", "RUNNING", "pid 68, uptime 4:29:49"]] | PASS |
+| qosmgrd | RUNNING | RUNNING | [2975] | [["swss", "RUNNING", "pid 81, uptime 4:29:46"]] | PASS |
+| rebootbackend | DISCOVERED/OPTIONAL | RUNNING | [2736] | [["sysmgr", "RUNNING", "pid 18, uptime 4:29:51"]] | PASS |
+| redis | DISCOVERED/OPTIONAL | RUNNING | [] | [["database", "RUNNING", "pid 45, uptime 4:30:05"]] | PASS |
+| redis_bmp | DISCOVERED/OPTIONAL | RUNNING | [] | [["database", "RUNNING", "pid 46, uptime 4:30:05"]] | PASS |
+| rest-server | DISCOVERED/OPTIONAL | RUNNING | [] | [["mgmt-framework", "RUNNING", "pid 17, uptime 4:25:36"]] | PASS |
+| rsyslogd | DISCOVERED/OPTIONAL | RUNNING | [1237, 2735, 2743, 2752, 2775, 2781, 2782, 2794, 3507, 3650, 3660, 3669, 7358, 7363, 7402] | [["snmp", "RUNNING", "pid 25, uptime 4:25:34"], ["mgmt-framework", "RUNNING", "pid 15, uptime 4:25:36"], ["lldp", "RUNNING", "pid 19, uptime 4:25:37"], ["eventd", "RUNNING", "pid 24, uptime 4:29:38"], ["gbsyncd", "RUNNING", "pid 17, uptime 4:29:39"], ["bgp", "RUNNING", "pid 38, uptime 4:29:38"], ["gnmi", "RUNNING", "pid 2781, uptime 4:29:48"], ["radv", "RUNNING", "pid 23, uptime 4:29:48"], ["syncd", "RUNNING", "pid 17, uptime 4:29:50"], ["teamd", "RUNNING", "pid 21, uptime 4:29:49"], ["sysmgr", "RUNNING", "pid 17, uptime 4:29:51"], ["swss", "RUNNING", "pid 62, uptime 4:29:51"], ["pmon", "RUNNING", "pid 25, uptime 4:29:51"], ["database", "RUNNING", "pid 96, uptime 4:30:04"]] | PASS |
+| snmp-subagent | DISCOVERED/OPTIONAL | RUNNING | [] | [["snmp", "RUNNING", "pid 31, uptime 4:25:32"]] | PASS |
+| snmpd | DISCOVERED/OPTIONAL | RUNNING | [7407] | [["snmp", "RUNNING", "pid 30, uptime 4:25:34"]] | PASS |
+| start | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["snmp", "EXITED", "Sep 19 09:12 AM"], ["mgmt-framework", "EXITED", "Sep 19 09:12 AM"], ["lldp", "EXITED", "Sep 19 09:12 AM"], ["eventd", "EXITED", "Sep 19 09:08 AM"], ["gbsyncd", "EXITED", "Sep 19 09:08 AM"], ["gnmi", "EXITED", "Sep 19 09:08 AM"], ["radv", "EXITED", "Sep 19 09:08 AM"], ["teamd", "EXITED", "Sep 19 09:08 AM"]] | N/A |
+| staticd | DISCOVERED/OPTIONAL | RUNNING | [3741] | [["bgp", "RUNNING", "pid 59, uptime 4:29:36"]] | PASS |
+| staticroutebfd | DISCOVERED/OPTIONAL | RUNNING | [3747] | [["bgp", "RUNNING", "pid 65, uptime 4:29:36"]] | PASS |
+| stormond | DISCOVERED/OPTIONAL | RUNNING | [2805] | [["pmon", "RUNNING", "pid 31, uptime 4:29:49"]] | PASS |
+| stpd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| stpmgrd | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [] | N/A |
+| supervisor-proc-exit-listener | DISCOVERED/OPTIONAL | RUNNING | [] | [["snmp", "RUNNING", "pid 16, uptime 4:25:36"], ["lldp", "RUNNING", "pid 16, uptime 4:25:38"], ["eventd", "RUNNING", "pid 21, uptime 4:29:39"], ["gbsyncd", "RUNNING", "pid 14, uptime 4:29:40"], ["bgp", "RUNNING", "pid 35, uptime 4:29:39"], ["gnmi", "RUNNING", "pid 2758, uptime 4:29:50"], ["radv", "RUNNING", "pid 18, uptime 4:29:49"], ["syncd", "RUNNING", "pid 14, uptime 4:29:51"], ["teamd", "RUNNING", "pid 15, uptime 4:29:51"], ["sysmgr", "RUNNING", "pid 14, uptime 4:29:53"], ["swss", "FATAL", "Exited too quickly (process log may have details)"], ["pmon", "RUNNING", "pid 22, uptime 4:29:52"], ["database", "RUNNING", "pid 95, uptime 4:30:04"]] | FAIL |
+| swssconfig | DISABLED | NOT RUNNING | [] | [] | PASS |
+| syncd | DISABLED | NOT RUNNING | [] | [] | PASS |
+| teammgrd | DISCOVERED/OPTIONAL | RUNNING | [2790] | [["teamd", "RUNNING", "pid 26, uptime 4:29:49"]] | PASS |
+| teamsyncd | DISCOVERED/OPTIONAL | RUNNING | [2829] | [["teamd", "RUNNING", "pid 30, uptime 4:29:47"]] | PASS |
+| tlm_teamd | DISCOVERED/OPTIONAL | RUNNING | [2791] | [["teamd", "RUNNING", "pid 27, uptime 4:29:49"]] | PASS |
+| vlanmgrd | RUNNING | RUNNING | [2996] | [["swss", "RUNNING", "pid 84, uptime 4:29:46"]] | PASS |
+| vrfmgrd | RUNNING | RUNNING | [3010] | [["swss", "RUNNING", "pid 86, uptime 4:29:46"]] | PASS |
+| waitfor_lldp_ready | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["lldp", "EXITED", "Sep 19 09:12 AM"]] | N/A |
+| zebra | DISCOVERED/OPTIONAL | RUNNING | [3679] | [["bgp", "RUNNING", "pid 44, uptime 4:29:38"]] | PASS |
+| zsocket | DISCOVERED/OPTIONAL | NOT RUNNING | [] | [["bgp", "EXITED", "Sep 19 09:08 AM"]] | N/A |
+
+| Switch | SONiC | Linux | Admin | Oper | Carrier | Peer |
+| --- | --- | --- | --- | --- | --- | --- |
+| SONiCmy-switchdev-190926-1 | Ethernet0 | Ethernet0 | up | up | 1 | SONiCmy-switchdev-190926-2:eth1 |
+| SONiCmy-switchdev-190926-1 | Ethernet4 | Ethernet4 | up | up | 1 | SONiCmy-switchdev-190926-3:eth2 |
+| SONiCmy-switchdev-190926-2 | Ethernet0 | Ethernet0 | up | up | 1 | SONiCmy-switchdev-190926-1:eth1 |
+| SONiCmy-switchdev-190926-2 | Ethernet4 | Ethernet4 | up | up | 1 | SONiCmy-switchdev-190926-3:eth1 |
+| SONiCmy-switchdev-190926-3 | Ethernet0 | Ethernet0 | up | up | 1 | SONiCmy-switchdev-190926-2:eth2 |
+| SONiCmy-switchdev-190926-3 | Ethernet4 | Ethernet4 | up | up | 1 | SONiCmy-switchdev-190926-1:eth2 |
+
+PRE-TEST RESULT: FAIL
+
+SONiC THREE-SWITCH NETWORK TEST
+PRE-TEST RESULT: FAIL
+WARN topology / Topology provenance: Using saved/operator topology; confirm current cabling. Two-sided carrier alone does not prove peer identity
+FAIL SONiCmy-switchdev-190926-1 / Daemon supervisor-proc-exit-listener: Supervisor failure: [('swss', 'FATAL', 'Exited too quickly (process log may have details)')]
+FAIL SONiCmy-switchdev-190926-1 / Host services: system-health.service    loaded failed failed SONiC system health monitor
+watchdog-control.service loaded failed failed watchdog control service
+FAIL SONiCmy-switchdev-190926-1 / Bridge membership eth1: Master=None; triangle needs an existing L2 domain
+FAIL SONiCmy-switchdev-190926-1 / L2 port addressing eth1: Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.0', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet0', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}]
+FAIL SONiCmy-switchdev-190926-1 / Bridge membership eth2: Master=None; triangle needs an existing L2 domain
+FAIL SONiCmy-switchdev-190926-1 / L2 port addressing eth2: Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.2', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet4', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}]
+WARN SONiCmy-switchdev-190926-1 / Unpopulated configured ports: ['Ethernet100', 'Ethernet104', 'Ethernet108', 'Ethernet112', 'Ethernet116', 'Ethernet120', 'Ethernet124', 'Ethernet36', 'Ethernet40', 'Ethernet44', 'Ethernet48', 'Ethernet52', 'Ethernet56', 'Ethernet60', 'Ethernet64', 'Ethernet68', 'Ethernet72', 'Ethernet76', 'Ethernet80', 'Ethernet84', 'Ethernet88', 'Ethernet92', 'Ethernet96']; outside discovered links
+FAIL SONiCmy-switchdev-190926-2 / Daemon supervisor-proc-exit-listener: Supervisor failure: [('swss', 'FATAL', 'Exited too quickly (process log may have details)')]
+FAIL SONiCmy-switchdev-190926-2 / Host services: system-health.service    loaded failed failed SONiC system health monitor
+watchdog-control.service loaded failed failed watchdog control service
+FAIL SONiCmy-switchdev-190926-2 / Bridge membership eth1: Master=None; triangle needs an existing L2 domain
+FAIL SONiCmy-switchdev-190926-2 / L2 port addressing eth1: Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.0', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet0', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}]
+FAIL SONiCmy-switchdev-190926-2 / Bridge membership eth2: Master=None; triangle needs an existing L2 domain
+FAIL SONiCmy-switchdev-190926-2 / L2 port addressing eth2: Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.2', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet4', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}]
+WARN SONiCmy-switchdev-190926-2 / Unpopulated configured ports: ['Ethernet100', 'Ethernet104', 'Ethernet108', 'Ethernet112', 'Ethernet116', 'Ethernet120', 'Ethernet124', 'Ethernet36', 'Ethernet40', 'Ethernet44', 'Ethernet48', 'Ethernet52', 'Ethernet56', 'Ethernet60', 'Ethernet64', 'Ethernet68', 'Ethernet72', 'Ethernet76', 'Ethernet80', 'Ethernet84', 'Ethernet88', 'Ethernet92', 'Ethernet96']; outside discovered links
+FAIL SONiCmy-switchdev-190926-3 / Daemon supervisor-proc-exit-listener: Supervisor failure: [('swss', 'FATAL', 'Exited too quickly (process log may have details)')]
+FAIL SONiCmy-switchdev-190926-3 / Host services: system-health.service    loaded failed failed SONiC system health monitor
+watchdog-control.service loaded failed failed watchdog control service
+FAIL SONiCmy-switchdev-190926-3 / Bridge membership eth1: Master=None; triangle needs an existing L2 domain
+FAIL SONiCmy-switchdev-190926-3 / L2 port addressing eth1: Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.0', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet0', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}]
+FAIL SONiCmy-switchdev-190926-3 / Bridge membership eth2: Master=None; triangle needs an existing L2 domain
+FAIL SONiCmy-switchdev-190926-3 / L2 port addressing eth2: Routed addresses on intended L2 port: [{'family': 'inet', 'local': '10.0.0.2', 'prefixlen': 31, 'scope': 'global', 'label': 'Ethernet4', 'valid_life_time': 4294967295, 'preferred_life_time': 4294967295}]
+WARN SONiCmy-switchdev-190926-3 / Unpopulated configured ports: ['Ethernet100', 'Ethernet104', 'Ethernet108', 'Ethernet112', 'Ethernet116', 'Ethernet120', 'Ethernet124', 'Ethernet36', 'Ethernet40', 'Ethernet44', 'Ethernet48', 'Ethernet52', 'Ethernet56', 'Ethernet60', 'Ethernet64', 'Ethernet68', 'Ethernet72', 'Ethernet76', 'Ethernet80', 'Ethernet84', 'Ethernet88', 'Ethernet92', 'Ethernet96']; outside discovered links
+FAIL topology / IPv4 duplicate: {'node': 'SONiCmy-switchdev-190926-1', 'port': 'eth1', 'adapter': 1} / {'node': 'SONiCmy-switchdev-190926-2', 'port': 'eth1', 'adapter': 1}: {'10.0.0.0'}
+FAIL topology / IPv4 duplicate: {'node': 'SONiCmy-switchdev-190926-1', 'port': 'eth2', 'adapter': 2} / {'node': 'SONiCmy-switchdev-190926-3', 'port': 'eth2', 'adapter': 2}: {'10.0.0.2'}
+FAIL topology / STP VLAN scope: Common configured VLANs=[]; selected=None; specify --vlan when more than one domain exists
+FAIL SONiCmy-switchdev-190926-1 / Single L2 domain: Loop-facing bridge masters={None}
+FAIL SONiCmy-switchdev-190926-2 / Single L2 domain: Loop-facing bridge masters={None}
+FAIL SONiCmy-switchdev-190926-3 / Single L2 domain: Loop-facing bridge masters={None}
+STP TEST: NOT RUN
+Reason: Critical prerequisites failed: SONiCmy-switchdev-190926-1/Daemon supervisor-proc-exit-listener; SONiCmy-switchdev-190926-1/Host services; SONiCmy-switchdev-190926-1/Bridge membership eth1; SONiCmy-switchdev-190926-1/L2 port addressing eth1; SONiCmy-switchdev-190926-1/Bridge membership eth2; SONiCmy-switchdev-190926-1/L2 port addressing eth2; SONiCmy-switchdev-190926-2/Daemon supervisor-proc-exit-listener; SONiCmy-switchdev-190926-2/Host services; SONiCmy-switchdev-190926-2/Bridge membership eth1; SONiCmy-switchdev-190926-2/L2 port addressing eth1; SONiCmy-switchdev-190926-2/Bridge membership eth2; SONiCmy-switchdev-190926-2/L2 port addressing eth2; SONiCmy-switchdev-190926-3/Daemon supervisor-proc-exit-listener; SONiCmy-switchdev-190926-3/Host services; SONiCmy-switchdev-190926-3/Bridge membership eth1; SONiCmy-switchdev-190926-3/L2 port addressing eth1; SONiCmy-switchdev-190926-3/Bridge membership eth2; SONiCmy-switchdev-190926-3/L2 port addressing eth2; topology/IPv4 duplicate; topology/IPv4 duplicate; topology/STP VLAN scope; SONiCmy-switchdev-190926-1/Single L2 domain; SONiCmy-switchdev-190926-2/Single L2 domain; SONiCmy-switchdev-190926-3/Single L2 domain
+Root: None
+Connectivity: SKIP STP safety gate not passed
+OVERALL RESULT: FAIL
+Report: /tmp/sonic-network-agent-stage/reports/three-switch-2026-09-19/report.md

@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    {"name": "sw1", "transport": "ssh", "host": "192.0.2.11", "user": "admin"},
+    {"name": "sw2", "transport": "ssh", "host": "192.0.2.12", "user": "admin"},
+    {"name": "sw3", "transport": "ssh", "host": "192.0.2.13", "user": "admin"}
+  ],
+  "links": [
+    [{"node": "sw1", "port": "Ethernet0"}, {"node": "sw2", "port": "Ethernet0"}],
+    [{"node": "sw2", "port": "Ethernet4"}, {"node": "sw3", "port": "Ethernet0"}],
+    [{"node": "sw1", "port": "Ethernet4"}, {"node": "sw3", "port": "Ethernet4"}]
+  ],
+  "hosts": [
+    {"name": "h1", "transport": "docker", "container": "clab-triangle-h1", "sudo": false},
+    {"name": "h2", "transport": "docker", "container": "clab-triangle-h2", "sudo": false}
+  ],
+  "endpoints": [
+    [{"node": "sw1", "port": "Ethernet8"}, {"node": "h1", "port": "eth1"}],
+    [{"node": "sw3", "port": "Ethernet8"}, {"node": "h2", "port": "eth1"}]
+  ]
+}

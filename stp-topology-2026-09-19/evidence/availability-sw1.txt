@@ -1,0 +1,8 @@
+2026-09-19 read-only live console checks, node1 port5000
+command -v stpd on host: no output
+docker exec swss command -v stpd: no output
+docker exec swss command -v stpmgrd: /usr/bin/stpmgrd
+docker images: no docker-stp repository
+systemctl list-unit-files stp*: 0 unit files
+config spanning_tree --help: Error: No such command spanning_tree
+No deployment changes performed.

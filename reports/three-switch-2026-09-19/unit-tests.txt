@@ -1,0 +1,45 @@
+test_console_current_login_prevents_command_execution (test_agent.AdditionalTests.test_console_current_login_prevents_command_execution) ... ok
+test_console_replayed_login_does_not_override_current_shell (test_agent.AdditionalTests.test_console_replayed_login_does_not_override_current_shell) ... ok
+test_lldp_wrong_peer_blocks (test_agent.AdditionalTests.test_lldp_wrong_peer_blocks) ... ok
+test_native_kernel_json_names (test_agent.AdditionalTests.test_native_kernel_json_names) ... ok
+test_fdb_move (test_agent.EvidenceTests.test_fdb_move) ... ok
+test_missing_inventory_report (test_agent.EvidenceTests.test_missing_inventory_report) ... ok
+test_stderr_and_exit_preserved (test_agent.EvidenceTests.test_stderr_and_exit_preserved) ... ok
+test_timeout (test_agent.EvidenceTests.test_timeout) ... ok
+test_ambiguity_does_not_guess (test_agent.MappingHealthTests.test_ambiguity_does_not_guess) ... ok
+test_db_error_not_empty_success (test_agent.MappingHealthTests.test_db_error_not_empty_success) ... ok
+test_failed_listener_blocks (test_agent.MappingHealthTests.test_failed_listener_blocks) ... ok
+test_lane_mapping (test_agent.MappingHealthTests.test_lane_mapping) ... ok
+test_lldp_allowed (test_agent.MappingHealthTests.test_lldp_allowed) ... ok
+test_missing_map (test_agent.MappingHealthTests.test_missing_map) ... ok
+test_missing_runtime_state_blocks (test_agent.MappingHealthTests.test_missing_runtime_state_blocks) ... ok
+test_multiple_vlans_require_selection (test_agent.MappingHealthTests.test_multiple_vlans_require_selection) ... ok
+test_one_sided_link_blocks (test_agent.MappingHealthTests.test_one_sided_link_blocks) ... ok
+test_routed_triangle_blocks_stp (test_agent.MappingHealthTests.test_routed_triangle_blocks_stp) ... ok
+test_running_orchagent_blocks (test_agent.MappingHealthTests.test_running_orchagent_blocks) ... ok
+test_stopped_optional_not_failure (test_agent.MappingHealthTests.test_stopped_optional_not_failure) ... ok
+test_valid_precheck (test_agent.MappingHealthTests.test_valid_precheck) ... ok
+test_vlan_range (test_agent.MappingHealthTests.test_vlan_range) ... ok
+test_actual_kernel_loop_fails (test_agent.StpTests.test_actual_kernel_loop_fails) ... ok
+test_correct_triangle (test_agent.StpTests.test_correct_triangle) ... ok
+test_disconnected_graph_fails (test_agent.StpTests.test_disconnected_graph_fails) ... ok
+test_enum_namespaces_not_confused (test_agent.StpTests.test_enum_namespaces_not_confused) ... ok
+test_graph_cycle_and_isolation (test_agent.StpTests.test_graph_cycle_and_isolation) ... ok
+test_invalid_bridge_ids (test_agent.StpTests.test_invalid_bridge_ids) ... ok
+test_missing_daemon_fails (test_agent.StpTests.test_missing_daemon_fails) ... ok
+test_missing_root_fails (test_agent.StpTests.test_missing_root_fails) ... ok
+test_root_disagreement (test_agent.StpTests.test_root_disagreement) ... ok
+test_vlan_filtering_off_cannot_block_by_membership (test_agent.StpTests.test_vlan_filtering_off_cannot_block_by_membership) ... ok
+test_containerlab_names_and_hosts (test_agent.TopologyTests.test_containerlab_names_and_hosts) ... ok
+test_duplicate_endpoint (test_agent.TopologyTests.test_duplicate_endpoint) ... ok
+test_gns3_adapters_not_example_numbers (test_agent.TopologyTests.test_gns3_adapters_not_example_numbers) ... ok
+test_triangle_required (test_agent.TopologyTests.test_triangle_required) ... ok
+test_unknown_node (test_agent.TopologyTests.test_unknown_node) ... ok
+test_failover_restores_on_interrupt (test_agent.WorkflowTests.test_failover_restores_on_interrupt) ... ok
+test_health_failure_never_calls_stp_or_ping (test_agent.WorkflowTests.test_health_failure_never_calls_stp_or_ping) ... ok
+test_mst_same_region_adapter (test_agent.WorkflowTests.test_mst_same_region_adapter) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.075s
+
+OK

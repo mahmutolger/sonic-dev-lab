@@ -1,0 +1,7 @@
+sudo config interface startup Ethernet0
+
+redis-cli -n 6 HGETALL "PORT_TABLE|Ethernet0
+
+redis-cli MONITOR
+
+sudo config interface shutdown Ethernet0

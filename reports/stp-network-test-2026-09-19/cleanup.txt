@@ -1,0 +1,18 @@
+Cleanup evidence captured from all three consoles:
+
+SW1 console 5006
+CLEANUP=2026-09-19T19:17:45.017Z
+Ethernet0 DOWN <BROADCAST,MULTICAST>
+Ethernet4 DOWN <BROADCAST,MULTICAST>
+
+SW2 console 5000
+CLEANUP=2026-09-19T19:17:44.971Z
+Ethernet0 DOWN <BROADCAST,MULTICAST>
+Ethernet4 DOWN <BROADCAST,MULTICAST>
+
+SW3 console 5002
+CLEANUP=2026-09-19T19:17:44.828Z
+Ethernet0 DOWN <BROADCAST,MULTICAST>
+Ethernet4 DOWN <BROADCAST,MULTICAST>
+
+Temporary /var/log/stp_dmp.log removed from each stp container.

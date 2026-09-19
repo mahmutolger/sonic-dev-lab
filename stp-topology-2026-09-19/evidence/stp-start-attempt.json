@@ -1,0 +1,35 @@
+[
+  {
+    "status": "fulfilled",
+    "value": {
+      "node": 1,
+      "chunk_id": "03ea98",
+      "wall_time_seconds": 1.001543235,
+      "session_id": 13485,
+      "original_token_count": 73,
+      "output": "sudo -n systemctl start stp.service; sudo -n docker exec swss sh \r -c 'command -v stpd; command -v stpmgrd'; sudo -n docker ps -a --filter name=stp\rp --format '{{.Names}} {{.Status}}'\r\n\u001b[0;1;31mFailed to start stp.service: Unit stp.service not found.\u001b[0m\r\r\n/usr/bin/stpmgrd\r\nmahmut@sonic:~$ "
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "node": 2,
+      "chunk_id": "29ac36",
+      "wall_time_seconds": 1.001551575,
+      "session_id": 65782,
+      "original_token_count": 73,
+      "output": "sudo -n systemctl start stp.service; sudo -n docker exec swss sh \r -c 'command -v stpd; command -v stpmgrd'; sudo -n docker ps -a --filter name=stp\rp --format '{{.Names}} {{.Status}}'\r\n\u001b[0;1;31mFailed to start stp.service: Unit stp.service not found.\u001b[0m\r\r\n/usr/bin/stpmgrd\r\nmahmut@sonic:~$ "
+    }
+  },
+  {
+    "status": "fulfilled",
+    "value": {
+      "node": 3,
+      "chunk_id": "851bcb",
+      "wall_time_seconds": 1.001527359,
+      "session_id": 29919,
+      "original_token_count": 73,
+      "output": "sudo -n systemctl start stp.service; sudo -n docker exec swss sh \r -c 'command -v stpd; command -v stpmgrd'; sudo -n docker ps -a --filter name=stp\rp --format '{{.Names}} {{.Status}}'\r\n\u001b[0;1;31mFailed to start stp.service: Unit stp.service not found.\u001b[0m\r\r\n/usr/bin/stpmgrd\r\nmahmut@sonic:~$ "
+    }
+  }
+]
