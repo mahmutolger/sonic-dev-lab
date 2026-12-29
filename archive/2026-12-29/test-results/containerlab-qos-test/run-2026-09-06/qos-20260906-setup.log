@@ -1,0 +1,32 @@
+[SETUP-QOS] Checking containers
+[SETUP-QOS] Installing host tools (iperf3 for throughput, ethtool for pause counters)
+[SETUP-QOS] Configuring host addresses
+[SETUP-QOS] Fixing stale DEVICE_METADATA switch_type (switch -> npu) for YANG validation
+[SETUP-QOS] Configuring SONiC ports/VLAN
+/usr/local/lib/python3.11/dist-packages/config/aaa.py:125: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if len(auth_protocol) is 0:
+[SETUP-QOS] Manually wiring L2 (workaround for switchdev port/vlan mgmt)
+[SETUP-QOS] Starting switchdev daemons (workaround: not in supervisord)
+[SETUP-QOS]   started qosmgrd
+[SETUP-QOS] Applying test-harness rate cap on Ethernet4 (10mbit) -- see comment above
+[SETUP-QOS] Waiting for L2 state
+[SETUP-QOS] Baseline ping h1 -> h2
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.115 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=0.062 ms
+64 bytes from 10.0.0.2: icmp_seq=3 ttl=64 time=0.107 ms
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2070ms
+rtt min/avg/max/mdev = 0.062/0.094/0.115/0.023 ms
+[SETUP-QOS] Baseline ping h3 -> h2
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.099 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=0.061 ms
+64 bytes from 10.0.0.2: icmp_seq=3 ttl=64 time=0.063 ms
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2066ms
+rtt min/avg/max/mdev = 0.061/0.074/0.099/0.017 ms
+[SETUP-QOS] Starting iperf3 server on h2 (background, port 5201)
+[SETUP-QOS] Setup complete

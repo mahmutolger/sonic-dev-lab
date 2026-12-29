@@ -1,0 +1,83 @@
+
+==================== QOS-01 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos01.json --write-to-db
+Queue 1 packets: before=0 after=57
+
+========== QOS-01 ==========
+sudo: docker: command not found
+Port doesn't exist! Ethernet4
+--- CONFIG_DB QoS tables ---
+PORT_QOS_MAP|Ethernet4
+DSCP_TO_TC_MAP|CLASSIFY_TEST
+PORT_QOS_MAP|Ethernet4
+TC_TO_PRIORITY_GROUP_MAP|AZURE
+TC_TO_QUEUE_MAP|CLASSIFY_TEST
+--- tc on Ethernet4 ---
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 0 direct_qlen 1000
+ Sent 381229 bytes 57 pkt (dropped 0, overlimits 41 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc clsact ffff: parent ffff:fff1 
+ Sent 32557 bytes 250 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:1 root rate 1Mbit ceil 1Mbit burst 1600b cburst 1600b 
+ Sent 381229 bytes 57 pkt (dropped 0, overlimits 1 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: -8241 ctokens: -8241
+
+class htb 1:2 parent 1:1 prio 7 rate 1Mbit ceil 1Gbit burst 1600b cburst 1375b 
+ Sent 381229 bytes 57 pkt (dropped 0, overlimits 40 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 57 borrowed: 0 giants: 0
+ tokens: -8241 ctokens: 178
+
+PASS: QOS-01
+
+==================== QOS-02 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos02.json --write-to-db
+Queue1 before=57 after=114 | Queue2 before=0 after=0
+[FAIL] DSCP 46 traffic did not land on Queue 2
+[FAIL] DSCP 46 traffic unexpectedly also counted on Queue 1 -- classification not isolating flows
+FAIL: QOS-02
+
+==================== QOS-03 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos03.json --write-to-db
+Queue 3 packets: before=0 after=57
+PASS: QOS-03
+
+==================== QOS-04 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos04.json --write-to-db
+SP_LOW throughput=12.00Mbps  SP_HIGH throughput=12.00Mbps  (harness cap=10Mbit)
+[FAIL] Expected the high-priority queue to dominate under congestion (low=12.00Mbps high=12.00Mbps) -- if both are near line-rate unshaped, check whether the harness rate cap on Ethernet4 survived qosmgrd's own config load (see setup-qos.sh comment)
+FAIL: QOS-04
+
+==================== QOS-05 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos05.json --write-to-db
+WRR_1X=2.36Mbps  WRR_3X=2.02Mbps  observed ratio=0.86 (expect roughly 3)
+[FAIL] Expected the 3x-weighted queue to get materially more bandwidth than the 1x queue (1x=2.36Mbps 3x=2.02Mbps)
+FAIL: QOS-05
+
+==================== QOS-06 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos06.json --write-to-db
+Observed loss under WRED-profiled overload: 96.28346456692914%
+PASS: QOS-06
+
+==================== QOS-07 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos07.json --write-to-db
+dscp_to_tc_map
+PFCTEST
+pfc_enable
+3
+tc_to_queue_map
+PFCTEST
+pfc_enable=3 present in CONFIG_DB for Ethernet4 -- OK (config-level only)
+--- pause counters on h2 before overload (informational, not asserted) ---
+--- pause counters on h2 after overload (informational, not asserted) ---
+NOTE: no pass/fail assertion on pause frames themselves -- see case comment.
+PASS: QOS-07
+
+================================================
+QOS TEST SUMMARY: 4/7 PASSED
+================================================
+
+--- cleanup trap (rc=1) ---

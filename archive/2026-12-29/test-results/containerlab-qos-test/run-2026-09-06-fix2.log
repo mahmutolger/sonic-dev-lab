@@ -1,0 +1,79 @@
+
+==================== QOS-01 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos01.json --write-to-db
+Queue 1 packets: before=0 after=41
+
+========== QOS-01 ==========
+sudo: docker: command not found
+Port doesn't exist! Ethernet4
+--- CONFIG_DB QoS tables ---
+PORT_QOS_MAP|Ethernet4
+DSCP_TO_TC_MAP|CLASSIFY_TEST
+PORT_QOS_MAP|Ethernet4
+TC_TO_PRIORITY_GROUP_MAP|AZURE
+TC_TO_QUEUE_MAP|CLASSIFY_TEST
+--- tc on Ethernet4 ---
+qdisc htb 1: root refcnt 25 r2q 10 default 0x1 direct_packets_stat 16 direct_qlen 1000
+ Sent 381212 bytes 57 pkt (dropped 0, overlimits 41 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc clsact ffff: parent ffff:fff1 
+ Sent 68202 bytes 493 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:1 root rate 1Mbit ceil 1Mbit burst 1600b cburst 1600b 
+ Sent 379646 bytes 41 pkt (dropped 0, overlimits 1 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 0 borrowed: 0 giants: 0
+ tokens: -1186235 ctokens: -1186235
+
+class htb 1:2 parent 1:1 prio 7 rate 1Mbit ceil 1Gbit burst 1600b cburst 1375b 
+ Sent 379646 bytes 41 pkt (dropped 0, overlimits 40 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 41 borrowed: 0 giants: 0
+ tokens: -1186235 ctokens: -1000
+
+PASS: QOS-01
+
+==================== QOS-02 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos02.json --write-to-db
+Queue1 before=0 after=0 | Queue2 before=0 after=41
+PASS: QOS-02
+
+==================== QOS-03 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos03.json --write-to-db
+Queue 3 packets: before=0 after=41
+PASS: QOS-03
+
+==================== QOS-04 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos04.json --write-to-db
+SP_LOW throughput=3.94Mbps  SP_HIGH throughput=11.99Mbps  (harness cap=10Mbit)
+PASS: QOS-04
+
+==================== QOS-05 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos05.json --write-to-db
+WRR_1X=1.01Mbps  WRR_3X=3.00Mbps  observed ratio=2.97 (expect roughly 3)
+PASS: QOS-05
+
+==================== QOS-06 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos06.json --write-to-db
+Observed loss under WRED-profiled overload: 95.2755905511811%
+PASS: QOS-06
+
+==================== QOS-07 =====================
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/sonic-qos-json/qos07.json --write-to-db
+dscp_to_tc_map
+PFCTEST
+pfc_enable
+3
+tc_to_queue_map
+PFCTEST
+pfc_enable=3 present in CONFIG_DB for Ethernet4 -- OK (config-level only)
+--- pause counters on h2 before overload (informational, not asserted) ---
+--- pause counters on h2 after overload (informational, not asserted) ---
+NOTE: no pass/fail assertion on pause frames themselves -- see case comment.
+PASS: QOS-07
+
+================================================
+QOS TEST SUMMARY: 7/7 PASSED
+================================================
+
+--- cleanup trap (rc=0) ---

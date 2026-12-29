@@ -1,0 +1,68 @@
+From 003dc2c5f9a32711034af7e92edc8d78b3771860 Mon Sep 17 00:00:00 2001
+From: mahmutolger <mahmutolger@marun.edu.tr>
+Date: Sat, 11 Jul 2026 21:50:49 +0300
+Subject: [PATCH 1/2] [show stp]: Fix regex patterns for show spanning-tree in
+ single-container (VS) environments
+
+The regex patterns in show/stp.py used a leading dot ('.STP_VLAN_TABLE:Vlan(.*)')
+that assumed keys from SonicV2Connector would have a namespace prefix.
+In sonic-vs where SonicV2Connector connects via TCP to localhost Redis,
+raw keys without prefixes are returned, causing the regex to fail with
+AttributeError: 'NoneType' object has no attribute 'group'.
+
+Removed the leading dot from all four re.search() patterns:
+- STP_VLAN_TABLE:Vlan(.*) in spanning_tree() and show_stp_statistics()
+- STP_VLAN_PORT_TABLE:Vlan<PID>:(.*) in show_stp_vlan()
+- STP_VLAN_PORT_TABLE:Vlan(.*):(.*) in show_stp_vlan_statistics()
+
+Fix is backward-compatible: re.search scans for pattern anywhere in string,
+so keys with or without namespace prefixes will match.
+
+Signed-off-by: mahmutolger <mahmutolger@marun.edu.tr>
+---
+ show/stp.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/show/stp.py b/show/stp.py
+index a7e5443c..c5033dc9 100644
+--- a/show/stp.py
++++ b/show/stp.py
+@@ -174,7 +174,7 @@ def spanning_tree(ctx):
+             return
+         vlan_list = []
+         for key in keys:
+-            result = re.search('.STP_VLAN_TABLE:Vlan(.*)', key)
++            result = re.search('STP_VLAN_TABLE:Vlan(.*)', key)
+             vlanid = result.group(1)
+             vlan_list.append(int(vlanid))
+         vlan_list.sort()
+@@ -245,7 +245,7 @@ def show_stp_vlan(ctx, vlanid):
+             return
+         intf_list = []
+         for key in keys:
+-            result = re.search('.STP_VLAN_PORT_TABLE:Vlan{}:(.*)'.format(vlanid), key)
++            result = re.search('STP_VLAN_PORT_TABLE:Vlan{}:(.*)'.format(vlanid), key)
+             ifname = result.group(1)
+             intf_list.append(ifname)
+         eth_list = [ifname[len("Ethernet"):] for ifname in intf_list if ifname.startswith("Ethernet")]
+@@ -361,7 +361,7 @@ def show_stp_statistics(ctx):
+ 
+         vlan_list = []
+         for key in keys:
+-            result = re.search('.STP_VLAN_TABLE:Vlan(.*)', key)
++            result = re.search('STP_VLAN_TABLE:Vlan(.*)', key)
+             vlanid = result.group(1)
+             vlan_list.append(int(vlanid))
+         vlan_list.sort()
+@@ -386,7 +386,7 @@ def show_stp_vlan_statistics(ctx, vlanid):
+     keys = g_stp_appl_db.keys(g_stp_appl_db.APPL_DB, "*STP_VLAN_PORT_TABLE:Vlan{}:*".format(vlanid))
+     if keys:
+         for key in keys:
+-            result = re.search('.STP_VLAN_PORT_TABLE:Vlan(.*):(.*)', key)
++            result = re.search('STP_VLAN_PORT_TABLE:Vlan(.*):(.*)', key)
+             ifname = result.group(2)
+             entry = g_stp_appl_db.get_all(g_stp_appl_db.APPL_DB, key)
+             if entry:
+-- 
+2.43.0
+

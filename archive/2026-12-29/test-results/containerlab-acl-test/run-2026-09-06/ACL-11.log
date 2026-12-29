@@ -1,0 +1,229 @@
+
+==================== ACL-11 =====================
+
+################################################################
+# ACL-11 - L4_DST_RANGE
+################################################################
+Running command: /usr/local/bin/sonic-cfggen -j /tmp/acl11.json.1540388 --write-to-db
+
+========== ACL-11 after configuration ==========
+sudo: docker: command not found
+Name      Type    Binding    Description    Stage    Status
+--------  ------  ---------  -------------  -------  --------
+ACL_TEST  L3      0                         ingress  Active
+                  4
+                  8
+                  ,
+                  ,
+                  E
+                  E
+                  E
+                  e
+                  e
+                  e
+                  e
+                  e
+                  e
+                  h
+                  h
+                  h
+                  n
+                  n
+                  n
+                  r
+                  r
+                  r
+                  t
+                  t
+                  t
+                  t
+                  t
+                  t
+sudo: docker: command not found
+Table     Rule      Priority    Action    Match                         Status
+--------  --------  ----------  --------  ----------------------------  --------
+ACL_TEST  R_DRANGE  100         DROP      IP_PROTOCOL: 6                Active
+                                          L4_DST_PORT_RANGE: 5000-5010
+--- CONFIG_DB ACL ---
+ACL_RULE|ACL_TEST|R_DRANGE
+ACL_TABLE|ACL_TEST
+ports
+Ethernet0,Ethernet4,Ethernet8
+stage
+ingress
+type
+L3
+KEY=ACL_RULE|ACL_TEST|R_DRANGE
+IP_PROTOCOL
+6
+L4_DST_PORT_RANGE
+5000-5010
+PACKET_ACTION
+DROP
+PRIORITY
+100
+--- STATE_DB ACL ---
+ACL_RULE_TABLE|ACL_TEST|R_DRANGE
+ACL_TABLE_TABLE|ACL_TEST
+--- TC ---
+filter protocol ip pref 100 flower chain 0 
+filter protocol ip pref 100 flower chain 0 handle 0x1 
+  eth_type ipv4
+  ip_proto tcp
+  dst_port 5000-5010
+  not_in_hw
+	action order 1: gact action drop
+	 random type none pass val 0
+	 index 2 ref 1 bind 1 installed 2 sec used 2 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol ip pref 100 flower chain 0 
+filter protocol ip pref 100 flower chain 0 handle 0x1 
+  eth_type ipv4
+  ip_proto tcp
+  dst_port 5000-5010
+  not_in_hw
+	action order 1: gact action drop
+	 random type none pass val 0
+	 index 4 ref 1 bind 1 installed 2 sec used 2 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol ip pref 100 flower chain 0 
+filter protocol ip pref 100 flower chain 0 handle 0x1 
+  eth_type ipv4
+  ip_proto tcp
+  dst_port 5000-5010
+  not_in_hw
+	action order 1: gact action drop
+	 random type none pass val 0
+	 index 6 ref 1 bind 1 installed 2 sec used 2 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+--- LINKS ---
+355: Ethernet0@if356: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master Bridge state forwarding priority 32 cost 2 
+357: Ethernet4@if358: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master Bridge state forwarding priority 32 cost 2 
+359: Ethernet8@if360: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master Bridge state forwarding priority 32 cost 2 
+4: dummy: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 master Bridge state forwarding priority 32 cost 100 
+--- INTERFACE COUNTERS ---
+sudo: docker: command not found
+nc: 10.0.0.2 (10.0.0.2:5000): Operation timed out
+nc: 10.0.0.2 (10.0.0.2:5005): Operation timed out
+nc: 10.0.0.2 (10.0.0.2:5010): Operation timed out
+tc action packet counter on Ethernet0: before=0 after=6
+10.0.0.2 (10.0.0.2:5011) open
+
+========== ACL-11-final ==========
+sudo: docker: command not found
+Name      Type    Binding    Description    Stage    Status
+--------  ------  ---------  -------------  -------  --------
+ACL_TEST  L3      0                         ingress  Active
+                  4
+                  8
+                  ,
+                  ,
+                  E
+                  E
+                  E
+                  e
+                  e
+                  e
+                  e
+                  e
+                  e
+                  h
+                  h
+                  h
+                  n
+                  n
+                  n
+                  r
+                  r
+                  r
+                  t
+                  t
+                  t
+                  t
+                  t
+                  t
+sudo: docker: command not found
+Table     Rule      Priority    Action    Match                         Status
+--------  --------  ----------  --------  ----------------------------  --------
+ACL_TEST  R_DRANGE  100         DROP      IP_PROTOCOL: 6                Active
+                                          L4_DST_PORT_RANGE: 5000-5010
+--- CONFIG_DB ACL ---
+ACL_RULE|ACL_TEST|R_DRANGE
+ACL_TABLE|ACL_TEST
+ports
+Ethernet0,Ethernet4,Ethernet8
+stage
+ingress
+type
+L3
+KEY=ACL_RULE|ACL_TEST|R_DRANGE
+IP_PROTOCOL
+6
+L4_DST_PORT_RANGE
+5000-5010
+PACKET_ACTION
+DROP
+PRIORITY
+100
+--- STATE_DB ACL ---
+ACL_RULE_TABLE|ACL_TEST|R_DRANGE
+ACL_TABLE_TABLE|ACL_TEST
+--- TC ---
+filter protocol ip pref 100 flower chain 0 
+filter protocol ip pref 100 flower chain 0 handle 0x1 
+  eth_type ipv4
+  ip_proto tcp
+  dst_port 5000-5010
+  not_in_hw
+	action order 1: gact action drop
+	 random type none pass val 0
+	 index 2 ref 1 bind 1 installed 15 sec used 1 sec firstused 6 sec
+	Action statistics:
+	Sent 360 bytes 6 pkt (dropped 6, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol ip pref 100 flower chain 0 
+filter protocol ip pref 100 flower chain 0 handle 0x1 
+  eth_type ipv4
+  ip_proto tcp
+  dst_port 5000-5010
+  not_in_hw
+	action order 1: gact action drop
+	 random type none pass val 0
+	 index 4 ref 1 bind 1 installed 15 sec used 15 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol ip pref 100 flower chain 0 
+filter protocol ip pref 100 flower chain 0 handle 0x1 
+  eth_type ipv4
+  ip_proto tcp
+  dst_port 5000-5010
+  not_in_hw
+	action order 1: gact action drop
+	 random type none pass val 0
+	 index 6 ref 1 bind 1 installed 15 sec used 15 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+--- LINKS ---
+355: Ethernet0@if356: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master Bridge state forwarding priority 32 cost 2 
+357: Ethernet4@if358: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master Bridge state forwarding priority 32 cost 2 
+359: Ethernet8@if360: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 9500 master Bridge state forwarding priority 32 cost 2 
+4: dummy: <BROADCAST,NOARP,UP,LOWER_UP> mtu 1500 master Bridge state forwarding priority 32 cost 100 
+--- INTERFACE COUNTERS ---
+sudo: docker: command not found
+PASS: ACL-11
+
+--- cleanup trap (rc=0) ---

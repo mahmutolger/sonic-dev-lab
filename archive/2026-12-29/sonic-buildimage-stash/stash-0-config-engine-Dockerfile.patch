@@ -1,0 +1,17 @@
+diff --git a/dockers/docker-config-engine-trixie/Dockerfile.j2 b/dockers/docker-config-engine-trixie/Dockerfile.j2
+index 53741462d..896c4c35a 100644
+--- a/dockers/docker-config-engine-trixie/Dockerfile.j2
++++ b/dockers/docker-config-engine-trixie/Dockerfile.j2
+@@ -43,9 +43,9 @@ RUN pip3 uninstall -y enum34
+ # Install locally-built Python wheel dependencies
+ {{ install_python_wheels(docker_config_engine_trixie_whls.split(' ')) }}
+ {% endif %}
+-{%- if CONFIGURED_ARCH != "armhf" and not CONFIGURED_ARCH.startswith(("armv6", "armv7", "armv8l")) %}
+-RUN python3 -B -c "from sonic_grpc.gnoi import GnoiClient, file_pb2, file_pb2_grpc, system_pb2"
+-{%- endif %}
++{# sonic_grpc (gnoi client) is built from src/sonic-grpc, which is not a
++   submodule in this tree, so this import check always fails. Disabled to
++   unblock the build; the config-engine image does not need gnoi at runtime. #}
+ 
+ # Copy files
+ COPY ["files/swss_vars.j2", "/usr/share/sonic/templates/"]

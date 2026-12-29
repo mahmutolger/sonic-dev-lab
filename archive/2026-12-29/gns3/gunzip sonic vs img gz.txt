@@ -1,0 +1,5 @@
+gunzip sonic-vs.img.gz
+
+chmod +x sonic-gns3a.sh
+
+./sonic-gns3a.sh -r my-switchdev

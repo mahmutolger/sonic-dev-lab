@@ -1,0 +1,33 @@
+[SETUP] Checking containers
+[SETUP] Installing host tools
+[SETUP] Configuring host addresses
+[SETUP] Configuring SONiC ports/VLAN
+/usr/local/lib/python3.11/dist-packages/config/aaa.py:125: SyntaxWarning: "is" with a literal. Did you mean "=="?
+  if len(auth_protocol) is 0:
+[SETUP] Manually wiring L2 (workaround for switchdev port/vlan mgmt)
+[SETUP] Starting switchdev daemons (workaround: not in supervisord)
+[SETUP]   started aclmgrd
+[SETUP]   started policermgrd
+[SETUP]   started mirrormgrd
+[SETUP]   started nvgretunnelmgrd
+[SETUP]   started qosmgrd
+[SETUP] Waiting for L2 state
+[SETUP] Baseline ping h1 -> h2
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+64 bytes from 10.0.0.2: icmp_seq=1 ttl=64 time=0.119 ms
+64 bytes from 10.0.0.2: icmp_seq=2 ttl=64 time=0.040 ms
+64 bytes from 10.0.0.2: icmp_seq=3 ttl=64 time=0.054 ms
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2033ms
+rtt min/avg/max/mdev = 0.040/0.071/0.119/0.034 ms
+[SETUP] Baseline ping h1 -> h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=0.064 ms
+64 bytes from 10.0.0.3: icmp_seq=2 ttl=64 time=0.036 ms
+64 bytes from 10.0.0.3: icmp_seq=3 ttl=64 time=0.033 ms
+
+--- 10.0.0.3 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2071ms
+rtt min/avg/max/mdev = 0.033/0.044/0.064/0.013 ms
+[SETUP] Setup complete

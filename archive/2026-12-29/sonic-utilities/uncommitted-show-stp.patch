@@ -1,0 +1,49 @@
+diff --git a/show/stp.py b/show/stp.py
+index c5033dc9..4b2da9b8 100644
+--- a/show/stp.py
++++ b/show/stp.py
+@@ -63,6 +63,22 @@ def stp_get_all_from_pattern(db_connect, db, pattern):
+         return entry
+ 
+ 
++def switchdev_stpctl_fallback(vlanid):
++    """switchdev bypass: APPL_DB STP tables are drained (no StpOrch consumer), so
++    STP state lives only in stpd. When APPL_DB is empty, surface it via stpctl.
++    Returns stpctl text on success, else None (falls back to existing behavior)."""
++    import subprocess
++    cmd = ["docker", "exec", "stp", "stpctl"]
++    cmd += ["all"] if vlanid is None else ["vlan", str(vlanid)]
++    try:
++        out = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
++    except (OSError, subprocess.TimeoutExpired):
++        return None
++    if out.returncode != 0 or not out.stdout.strip():
++        return None
++    return out.stdout.rstrip()
++
++
+ def stp_is_port_fast_enabled(ifname):
+     app_db_entry = stp_get_all_from_pattern(
+         g_stp_appl_db, g_stp_appl_db.APPL_DB, "*STP_PORT_TABLE:{}".format(ifname))
+@@ -171,6 +187,10 @@ def spanning_tree(ctx):
+     if ctx.invoked_subcommand is None:
+         keys = g_stp_appl_db.keys(g_stp_appl_db.APPL_DB, "*STP_VLAN_TABLE:Vlan*")
+         if not keys:
++            # switchdev bypass: no APPL_DB STP state, fall back to stpctl
++            stpctl_out = switchdev_stpctl_fallback(None)
++            if stpctl_out:
++                click.echo(stpctl_out)
+             return
+         vlan_list = []
+         for key in keys:
+@@ -192,6 +212,10 @@ def show_stp_vlan(ctx, vlanid):
+ 
+     vlan_tb_entry = stp_get_entry_from_vlan_tb(g_stp_appl_db, g_stp_vlanid)
+     if not vlan_tb_entry:
++        # switchdev bypass: no APPL_DB STP state for this VLAN, fall back to stpctl
++        stpctl_out = switchdev_stpctl_fallback(g_stp_vlanid)
++        if stpctl_out:
++            click.echo(stpctl_out)
+         return
+ 
+     global g_stp_mode

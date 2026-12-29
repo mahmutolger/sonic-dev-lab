@@ -1,0 +1,9 @@
+
+==================== ACL-01 =====================
+PING 10.0.0.2 (10.0.0.2) 56(84) bytes of data.
+
+--- 10.0.0.2 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2056ms
+[FAIL] Expected ping clab-sonic-acl-test-h1 -> 10.0.0.2 to PASS
+
+--- cleanup trap (rc=1) ---

@@ -1,0 +1,17 @@
+ACL-01 PASS (script assertions) exit=0
+ACL-02 PASS (script assertions) exit=0
+ACL-03 PASS (script assertions) exit=0
+ACL-04 PASS (script assertions) exit=0
+ACL-05 PASS (script assertions) exit=0
+ACL-06 PASS (script assertions) exit=0
+ACL-07 PASS (script assertions) exit=0
+ACL-08 PASS (script assertions) exit=0
+ACL-09 PASS (script assertions) exit=0
+ACL-10 PASS (script assertions) exit=0
+ACL-11 PASS (script assertions) exit=0
+ACL-12 PASS (script assertions) exit=0
+ACL-15 PASS (script assertions) exit=0
+ACL-17 PASS (script assertions) exit=0
+ACL-19 PASS (script assertions) exit=0
+ACL-20 PASS (script assertions) exit=0
+Failures: 0; disabled in original: ACL-13 ACL-14 ACL-16 ACL-18

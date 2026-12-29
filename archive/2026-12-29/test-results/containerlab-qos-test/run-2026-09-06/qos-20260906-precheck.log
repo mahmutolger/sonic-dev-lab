@@ -1,0 +1,13 @@
+028f6cd2519bcb2968ad36c2da17dc8982628bab893f9d5be7f7560e6baf2d94 sha256:d43de1739e2e0b9915e9e7b66bcb2606a9c8875a25d296bdb5ab086d9ea32f99 2026-09-06T09:53:25.075059662Z
+446 /usr/bin/qosmgrd
+9b9633bd403a1f077c5691af9ea601e091dbc95d91d71be426dc0ba3b1446f01  /proc/446/exe
+9b9633bd403a1f077c5691af9ea601e091dbc95d91d71be426dc0ba3b1446f01  /usr/bin/qosmgrd
+qdisc htb 1: root refcnt 25 r2q 10 default 0x10 direct_packets_stat 0 direct_qlen 1000
+ Sent 2203 bytes 21 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+class htb 1:10 root prio 0 rate 10Mbit ceil 10Mbit burst 1600b cburst 1600b 
+ Sent 2203 bytes 21 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+ lended: 21 borrowed: 0 giants: 0
+ tokens: 19125 ctokens: 19125
+

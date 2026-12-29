@@ -1,0 +1,35 @@
+diff --git a/platform/vs/docker-sonic-vs/start.sh b/platform/vs/docker-sonic-vs/start.sh
+index 7e4365296..64c0224be 100755
+--- a/platform/vs/docker-sonic-vs/start.sh
++++ b/platform/vs/docker-sonic-vs/start.sh
+@@ -19,9 +19,27 @@ pushd /usr/share/sonic/hwsku
+ 
+ # filter available front panel ports in lanemap.ini
+ [ -f lanemap.ini.orig ] || cp lanemap.ini lanemap.ini.orig
+-for p in $(ip link show | grep -oE "eth[0-9]+" | grep -v eth0); do
+-    grep ^$p: lanemap.ini.orig
+-done > lanemap.ini
++
++if [ "${SWITCHDEV_FLAG:-0}" = "1" ]; then
++    # Switchdev: rename front-panel veths (eth1, eth2, ...) to SONiC port names
++    # (Ethernet0, Ethernet4, ...) so the kernel interface names match the names
++    # the daemons (vlanmgrd, mirrormgrd, ...) use from CONFIG_DB. Rebuild
++    # lanemap.ini with the renamed interfaces.
++    > lanemap.ini
++    N=0
++    for eth in $(ip link show | grep -oE "eth[0-9]+" | grep -v eth0 | sort -V); do
++        portnum=$(( N * 4 ))
++        sonic_name="Ethernet${portnum}"
++        ip link set "$eth" name "$sonic_name" 2>/dev/null || true
++        ip link set "$sonic_name" up 2>/dev/null || true
++        grep "^${eth}:" lanemap.ini.orig | sed "s/^${eth}:/${sonic_name}:/" >> lanemap.ini
++        N=$(( N + 1 ))
++    done
++else
++    for p in $(ip link show | grep -oE "eth[0-9]+" | grep -v eth0); do
++        grep ^$p: lanemap.ini.orig
++    done > lanemap.ini
++fi
+ 
+ # filter available sonic front panel ports in port_config.ini
+ [ -f port_config.ini.orig ] || cp port_config.ini port_config.ini.orig

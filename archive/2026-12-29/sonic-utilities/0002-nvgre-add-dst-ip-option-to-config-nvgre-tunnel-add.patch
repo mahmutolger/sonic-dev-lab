@@ -1,0 +1,44 @@
+From 2ce95ce9d3896d46037ba9e839c3d38186c9dd3b Mon Sep 17 00:00:00 2001
+From: mahmutolger <mahmutolger@marun.edu.tr>
+Date: Sun, 6 Sep 2026 20:37:44 +0300
+Subject: [PATCH 2/2] [nvgre] add --dst-ip option to config nvgre-tunnel add
+
+Match the NVGRE dst_ip field added to the daemon and YANG model; lets the
+tunnel's remote VTEP be specified so the switch can encapsulate back to it.
+
+Signed-off-by: mahmutolger <mahmutolger@marun.edu.tr>
+---
+ config/plugins/nvgre_tunnel.py | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/config/plugins/nvgre_tunnel.py b/config/plugins/nvgre_tunnel.py
+index ee797d6b..ef88ff3f 100644
+--- a/config/plugins/nvgre_tunnel.py
++++ b/config/plugins/nvgre_tunnel.py
+@@ -223,8 +223,13 @@ def NVGRE_TUNNEL():
+     required=True,
+     help="Source IP address[mandatory]",
+ )
++@click.option(
++    "--dst-ip",
++    required=False,
++    help="Destination (remote VTEP) IP address",
++)
+ @clicommon.pass_db
+-def NVGRE_TUNNEL_add(db, tunnel_name, src_ip):
++def NVGRE_TUNNEL_add(db, tunnel_name, src_ip, dst_ip):
+     """ Add object in NVGRE_TUNNEL. """
+ 
+     table = "NVGRE_TUNNEL"
+@@ -232,6 +237,8 @@ def NVGRE_TUNNEL_add(db, tunnel_name, src_ip):
+     data = {}
+     if src_ip is not None:
+         data["src_ip"] = src_ip
++    if dst_ip is not None:
++        data["dst_ip"] = dst_ip
+ 
+     try:
+         add_entry_validated(db.cfgdb, table, key, data)
+-- 
+2.43.0
+

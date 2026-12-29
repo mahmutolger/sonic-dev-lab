@@ -1,0 +1,177 @@
+446 /usr/bin/qosmgrd
+9b9633bd403a1f077c5691af9ea601e091dbc95d91d71be426dc0ba3b1446f01  /proc/446/exe
+CONFIG DSCP_TO_TC_MAP
+CONFIG TC_TO_QUEUE_MAP
+CONFIG SCHEDULER
+CONFIG WRED_PROFILE
+CONFIG QUEUE
+CONFIG PORT_QOS_MAP
+KERNEL Ethernet0
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc clsact ffff: parent ffff:fff1 
+ Sent 59073067 bytes 6348 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+filter protocol all pref 110 flower chain 0 
+filter protocol all pref 110 flower chain 0 handle 0x1 
+  not_in_hw
+	action order 1: skbedit  priority :1 pipe
+	 index 1 ref 1 bind 1 installed 133 sec used 72 sec firstused 131 sec
+	Action statistics:
+	Sent 59073067 bytes 6348 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 120 flower chain 0 
+filter protocol all pref 120 flower chain 0 handle 0x1 
+  not_in_hw
+	action order 1: skbedit  priority :2 pipe
+	 index 4 ref 1 bind 1 installed 110 sec used 110 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 146 flower chain 0 
+filter protocol all pref 146 flower chain 0 handle 0x1 
+  not_in_hw
+	action order 1: skbedit  priority :2 pipe
+	 index 5 ref 1 bind 1 installed 126 sec used 126 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+KERNEL Ethernet4
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc clsact ffff: parent ffff:fff1 
+ Sent 13206 bytes 104 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+KERNEL Ethernet8
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc clsact ffff: parent ffff:fff1 
+ Sent 3119255 bytes 351 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+filter protocol all pref 110 flower chain 0 
+filter protocol all pref 110 flower chain 0 handle 0x1 
+  not_in_hw
+	action order 1: skbedit  priority :1 pipe
+	 index 3 ref 1 bind 1 installed 133 sec used 93 sec firstused 108 sec
+	Action statistics:
+	Sent 3119255 bytes 351 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 120 flower chain 0 
+filter protocol all pref 120 flower chain 0 handle 0x1 
+  not_in_hw
+	action order 1: skbedit  priority :2 pipe
+	 index 9 ref 1 bind 1 installed 110 sec used 110 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+filter protocol all pref 146 flower chain 0 
+filter protocol all pref 146 flower chain 0 handle 0x1 
+  not_in_hw
+	action order 1: skbedit  priority :2 pipe
+	 index 7 ref 1 bind 1 installed 126 sec used 126 sec
+	Action statistics:
+	Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+	backlog 0b 0p requeues 0
+
+QOS_LOG
+Sep  6 09:57:45.776702 sonic NOTICE #qosmgrd: :- main: --- Starting qosmgrd ---
+Sep  6 09:57:45.777620 sonic NOTICE #qosmgrd: :- QosMgr: QosMgr initialized, subscribed to 8 CONFIG_DB tables
+Sep  6 09:57:45.777638 sonic NOTICE #qosmgrd: :- main: starting main loop
+Sep  6 09:57:45.781813 sonic WARNING #qosmgrd: :- doPortQosMapTask: PORT_QOS_MAP global: interface global not found
+Sep  6 10:00:29.143751 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:29.239086 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:29.263299 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:29.264953 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:29.266565 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 1mbit ceil 1mbit
+Sep  6 10:00:29.268118 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:29.269650 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:00:36.778463 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:36.873676 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:36.897379 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:36.898872 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:36.900565 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 2mbit ceil 2mbit
+Sep  6 10:00:36.901991 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:36.903444 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:36.905082 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:00:36.906913 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:00:36.911976 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:36.913752 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 146 flower ip_tos 184/0xfc action skbedit priority 2
+Sep  6 10:00:37.008108 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:37.009673 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 146 flower ip_tos 184/0xfc action skbedit priority 2
+Sep  6 10:00:37.034057 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:37.035885 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 146 flower ip_tos 184/0xfc action skbedit priority 2
+Sep  6 10:00:37.037743 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:37.039690 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 2mbit ceil 2mbit
+Sep  6 10:00:37.041446 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:37.043166 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:37.044775 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:00:37.046505 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:00:44.376046 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:44.377879 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 146 flower ip_tos 184/0xfc action skbedit priority 2
+Sep  6 10:00:44.478642 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:44.480567 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 146 flower ip_tos 184/0xfc action skbedit priority 2
+Sep  6 10:00:44.505977 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:44.508267 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 146 flower ip_tos 184/0xfc action skbedit priority 2
+Sep  6 10:00:44.510134 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:44.511702 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 2mbit ceil 2mbit
+Sep  6 10:00:44.513189 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:44.514746 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:4 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:44.516343 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:4
+Sep  6 10:00:44.517967 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:00:52.655541 sonic WARNING #qosmgrd: :- doQueueTask: QUEUE Ethernet4|1: referenced scheduler/wred not resolved yet, deferring
+Sep  6 10:00:52.655544 sonic WARNING #qosmgrd: :- doQueueTask: QUEUE Ethernet4|2: referenced scheduler/wred not resolved yet, deferring
+Sep  6 10:00:52.661381 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:52.662952 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 120 flower ip_tos 80/0xfc action skbedit priority 2
+Sep  6 10:00:52.758010 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:52.759500 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 120 flower ip_tos 80/0xfc action skbedit priority 2
+Sep  6 10:00:52.783611 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:00:52.784894 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 120 flower ip_tos 80/0xfc action skbedit priority 2
+Sep  6 10:00:52.786526 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:52.788181 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 2mbit ceil 2mbit
+Sep  6 10:00:52.789741 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:52.791220 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:52.792707 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:00:52.794343 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:00:52.797631 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:52.799374 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 2mbit ceil 2mbit
+Sep  6 10:00:52.801384 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 6 rate 1gbit ceil 1gbit
+Sep  6 10:00:52.803385 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:00:52.805239 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:00:52.807269 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:00:52.810448 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:00:52.812212 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 16mbit ceil 16mbit
+Sep  6 10:00:52.813768 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 6 rate 1gbit ceil 1gbit
+Sep  6 10:00:52.815231 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 0 rate 1gbit ceil 1gbit
+Sep  6 10:00:52.816745 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:00:52.818472 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:01:01.049805 sonic WARNING #qosmgrd: :- doQueueTask: QUEUE Ethernet4|1: referenced scheduler/wred not resolved yet, deferring
+Sep  6 10:01:01.049808 sonic WARNING #qosmgrd: :- doQueueTask: QUEUE Ethernet4|2: referenced scheduler/wred not resolved yet, deferring
+Sep  6 10:01:01.052504 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:01:01.054715 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 16mbit ceil 16mbit
+Sep  6 10:01:01.056722 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:01:01.058711 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 0 rate 1gbit ceil 1gbit
+Sep  6 10:01:01.060773 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:01:01.062636 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:01:01.066424 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:01:01.068408 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 4mbit ceil 4mbit
+Sep  6 10:01:01.069913 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:01:01.071853 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:3 htb prio 7 rate 3mbit ceil 1gbit
+Sep  6 10:01:01.073829 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:01:01.075695 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 2 basic match "meta(priority eq 2)" classid 1:3
+Sep  6 10:01:10.983596 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet0 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:01:11.079305 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet4 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:01:11.103402 sonic NOTICE #qosmgrd: :- applyMapsToPort: Executing: /sbin/tc filter replace dev Ethernet8 ingress prio 110 flower ip_tos 40/0xfc action skbedit priority 1
+Sep  6 10:01:11.105052 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 root handle 1: htb default 1
+Sep  6 10:01:11.107012 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1: classid 1:1 htb rate 1mbit ceil 1mbit
+Sep  6 10:01:11.108784 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc class replace dev Ethernet4 parent 1:1 classid 1:2 htb prio 7 rate 1mbit ceil 1gbit
+Sep  6 10:01:11.110271 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc qdisc replace dev Ethernet4 parent 1:2 handle 21: red limit 1000000 min 2000 max 4000 avpkt 1000 probability 0.5
+Sep  6 10:01:11.111911 sonic NOTICE #qosmgrd: :- buildQueueTree: Executing: /sbin/tc filter replace dev Ethernet4 parent 1: prio 1 basic match "meta(priority eq 1)" classid 1:2
+Sep  6 10:01:23.102162 sonic WARNING #qosmgrd: :- doPortQosMapTask: PORT_QOS_MAP Ethernet4: unsupported field: pfc_enable

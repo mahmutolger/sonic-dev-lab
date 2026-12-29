@@ -1,0 +1,296 @@
++++ --- Making target/docker-sonic-vs.gz --- +++
+./scripts/run_with_retry make EXTRA_DOCKER_TARGETS=docker-sonic-vs.gz BLDENV=bookworm -f Makefile.work bookworm
+make[1]: Entering directory '/home/mahmut/sonic_workspace/sonic-buildimage'
+"SECURE_UPGRADE_PROD_SIGNING_TOOL": ""
+~/sonic_workspace/sonic-buildimage/src/sonic-build-hooks ~/sonic_workspace/sonic-buildimage
+make[2]: Entering directory '/home/mahmut/sonic_workspace/sonic-buildimage/src/sonic-build-hooks'
+dpkg-deb: building package 'sonic-build-hooks' in 'buildinfo/sonic-build-hooks_1.0_all.deb'.
+make[2]: Leaving directory '/home/mahmut/sonic_workspace/sonic-buildimage/src/sonic-build-hooks'
+~/sonic_workspace/sonic-buildimage
+Checking sonic-slave-base image: sonic-slave-bookworm:05f0f54be42
+Adding user mahmut to group docker
+slave.mk:321: USERNAME given on command line: could be visible to other users
+SONiC Build System
+
+Build Configuration
+"CONFIGURED_PLATFORM"             : "vs"
+"CONFIGURED_ARCH"                 : "amd64"
+"SONIC_CONFIG_PRINT_DEPENDENCIES" : ""
+"SONIC_BUILD_JOBS"                : "3"
+"SONIC_CONFIG_MAKE_JOBS"          : "24"
+"USE_NATIVE_DOCKERD_FOR_BUILD"    : ""
+"USE_DOCKER_CACHE"               : ""
+"SONIC_CONFIG_USE_CCACHE"         : "n"
+"USERNAME"                        : "mahmut"
+"PASSWORD"                        : "YourPaSsWoRd"
+"CHANGE_DEFAULT_PASSWORD"         : "n"
+"SECURE_UPGRADE_MODE"             : "no_sign"
+"SECURE_UPGRADE_DEV_SIGNING_KEY"  : ""
+"SECURE_UPGRADE_SIGNING_CERT"     : ""
+"SECURE_UPGRADE_KERNEL_CAFILE"    : ""
+"SECURE_UPGRADE_PROD_SIGNING_TOOL": ""
+"SECURE_UPGRADE_PROD_TOOL_ARGS"   : ""
+"ONIE_IMAGE_PART_SIZE"            : ""
+"SHUTDOWN_BGP_ON_START"           : ""
+"ENABLE_PFCWD_ON_START"           : ""
+"SONIC_BUFFER_MODEL"              : ""
+"INSTALL_DEBUG_TOOLS"             : ""
+"ROUTING_STACK"                   : "frr"
+"FRR_USER_UID"                    : "300"
+"FRR_USER_GID"                    : "300"
+"ENABLE_FRR_TCMALLOC"             : "y"
+"ENABLE_SYNCD_RPC"                : ""
+"SAITHRIFT_V2"                    : ""
+"ENABLE_ORGANIZATION_EXTENSIONS"  : "y"
+"HTTP_PROXY"                      : ""
+"HTTPS_PROXY"                     : ""
+"NO_PROXY"                        : ""
+"ENABLE_ZTP"                      : ""
+"INCLUDE_PDE"                     : ""
+"SONIC_DEBUGGING_ON"              : ""
+"SONIC_PROFILING_ON"              : ""
+"KERNEL_PROCURE_METHOD"           : "build"
+"BUILD_TIMESTAMP"                 : "20260908.215540"
+"BUILD_LOG_TIMESTAMP"             : "none"
+"SONIC_IMAGE_VERSION"             : "feature_switchdev.0-dirty-20260908.215540"
+"BLDENV"                          : "bookworm"
+"VS_PREPARE_MEM"                  : "yes"
+"INCLUDE_MGMT_FRAMEWORK"          : "y"
+"INCLUDE_ICCPD"                   : "n"
+"INCLUDE_STP"                     : ""
+"INCLUDE_SYSTEM_TELEMETRY"        : "n"
+"INCLUDE_SYSTEM_GNMI"             : "y"
+"INCLUDE_SYSTEM_BMP"              : "y"
+"INCLUDE_SYSTEM_OTEL"             : "y"
+"INCLUDE_SYSTEM_EVENTD"           : "y"
+"ENABLE_HOST_SERVICE_ON_START"    : "y"
+"INCLUDE_RESTAPI"                 : "n"
+"INCLUDE_SFLOW"                   : "y"
+"INCLUDE_NAT"                     : "y"
+"INCLUDE_DHCP_RELAY"              : "y"
+"INCLUDE_DHCP_SERVER"             : "n"
+"INCLUDE_P4RT"                    : "n"
+"INCLUDE_VS_DASH_SAI"             : "y"
+"INCLUDE_KUBERNETES"              : "n"
+"INCLUDE_KUBERNETES_MASTER"       : "n"
+"INCLUDE_MACSEC"                  : "y"
+"INCLUDE_MUX"                     : "y"
+"INCLUDE_TEAMD"                   : "y"
+"INCLUDE_DASH_HA"                 : "y"
+"INCLUDE_ROUTER_ADVERTISER"       : "y"
+"INCLUDE_SNMP"                    : "y"
+"INCLUDE_LLDP"                    : "y"
+"INCLUDE_REDFISH"                 : "y"
+"INCLUDE_BOOTCHART                : "y"
+"ENABLE_BOOTCHART                 : "n"
+"INCLUDE_FIPS"                    : "y"
+"ENABLE_TRANSLIB_WRITE"           : ""
+"ENABLE_NATIVE_WRITE"             : "y"
+"ENABLE_DIALOUT"                  : ""
+"ENABLE_AUTO_TECH_SUPPORT"        : "y"
+"PDDF_SUPPORT"                    : "y"
+"MULTIARCH_QEMU_ENVIRON"          : "n"
+"SONIC_VERSION_CONTROL_COMPONENTS": "py2,py3,web,git,docker"
+"ENABLE_ASAN"                     : "n"
+"DEFAULT_CONTAINER_REGISTRY"      : "publicmirror.azurecr.io/"
+"BUILD_MULTIASIC_KVM"             : "n"
+"CROSS_BUILD_ENVIRON"             : "n"
+"INCLUDE_EXTERNAL_PATCHES"        : "n"
+"PTF_ENV_PY_VER"                  : "py3"
+"ENABLE_MULTIDB"                  : ""
+"ENABLE_SBOM"                     : "n"
+"SBOM_FORMAT"                     : "both"
+"SBOM_SCAN_TOOL"                  : "syft"
+"SBOM_INCLUDE_LICENSES"           : "y"
+"SBOM_STRICT"                     : "y"
+
+"SONIC_DPKG_CACHE_METHOD"         : "none"
+
+[ building ] [ target/debs/bookworm/libnl-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libyang3_3.12.2-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/sonic-device-data_1.0-1_all.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/python-wheels/bookworm/redis_dump_load-1.1-py3-none-any.whl ] 
+[ finished ] [ target/python-wheels/bookworm/redis_dump_load-1.1-py3-none-any.whl ] 
+[ building ] [ target/debs/bookworm/libnl-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/python-wheels/bookworm/redis_dump_load-1.1-py3-none-any.whl-install ] 
+[ finished ] [ target/python-wheels/bookworm/redis_dump_load-1.1-py3-none-any.whl-install ] 
+[ building ] [ target/debs/bookworm/sonic-host-services-data_1.0-1_all.deb ] 
+[ finished ] [ target/debs/bookworm/sonic-host-services-data_1.0-1_all.deb ] 
+[ building ] [ target/debs/bookworm/libnexthopgroup_1.0.0_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnexthopgroup_1.0.0_amd64.deb ] 
+[ building ] [ target/debs/bookworm/symcrypt-openssl_1.5.2_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/symcrypt-openssl_1.5.2_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libdashapi_1.0.0_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libyang3_3.12.2-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnexthopgroup_1.0.0_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnexthopgroup_1.0.0_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libyang3_3.12.2-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libyang3_3.12.2-1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/hsflowd_2.1.26-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/hsflowd_2.1.26-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/sflowtool_6.11_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/sflowtool_6.11_amd64.deb ] 
+[ building ] [ target/debs/bookworm/psample_1.1-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/psample_1.1-1_amd64.deb ] 
+[ building ] [ target/files/bookworm/configdb-load.sh ] 
+[ finished ] [ target/files/bookworm/configdb-load.sh ] 
+[ building ] [ target/files/bookworm/arp_update ] 
+[ finished ] [ target/files/bookworm/arp_update ] 
+[ building ] [ target/files/bookworm/arp_update_vars.j2 ] 
+[ finished ] [ target/files/bookworm/arp_update_vars.j2 ] 
+[ building ] [ target/files/bookworm/buffers_config.j2 ] 
+[ finished ] [ target/files/bookworm/buffers_config.j2 ] 
+[ building ] [ target/files/bookworm/qos_config.j2 ] 
+[ finished ] [ target/files/bookworm/qos_config.j2 ] 
+[ building ] [ target/files/bookworm/sonic_version.yml ] 
+[ finished ] [ target/files/bookworm/sonic_version.yml ] 
+[ building ] [ target/files/bookworm/update_chassisdb_config ] 
+[ finished ] [ target/files/bookworm/update_chassisdb_config ] 
+[ building ] [ target/files/bookworm/copp_cfg.j2 ] 
+[ finished ] [ target/files/bookworm/copp_cfg.j2 ] 
+[ building ] [ target/files/bookworm/90-sonic.conf ] 
+[ finished ] [ target/files/bookworm/90-sonic.conf ] 
+[ building ] [ target/python-wheels/bookworm/scapy-2.6.1.dev0-py3-none-any.whl ] 
+[ finished ] [ target/python-wheels/bookworm/scapy-2.6.1.dev0-py3-none-any.whl ] 
+[ building ] [ target/files/bookworm/swss_vars.j2 ] 
+[ finished ] [ target/files/bookworm/swss_vars.j2 ] 
+[ building ] [ target/files/bookworm/rsyslog_plugin.conf.j2 ] 
+[ finished ] [ target/files/bookworm/rsyslog_plugin.conf.j2 ] 
+[ building ] [ target/files/bookworm/container ] 
+[ finished ] [ target/files/bookworm/container ] 
+[ building ] [ target/files/bookworm/readiness_probe.sh ] 
+[ finished ] [ target/files/bookworm/readiness_probe.sh ] 
+[ building ] [ target/files/bookworm/container_startup.py ] 
+[ finished ] [ target/files/bookworm/container_startup.py ] 
+[ building ] [ target/debs/bookworm/socat_1.8.0.2-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/sonic-device-data_1.0-1_all.deb ] 
+[ building ] [ target/python-wheels/bookworm/supervisor-4.3.0-py2.py3-none-any.whl ] 
+[ finished ] [ target/debs/bookworm/socat_1.8.0.2-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-genl-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-genl-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-route-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-route-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libyang-dev_3.12.2-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libyang-dev_3.12.2-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-genl-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-genl-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-route-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-route-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libyang-dev_3.12.2-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libyang-dev_3.12.2-1_amd64.deb-install ] 
+[ building ] [ target/python-wheels/bookworm/swsssdk-2.0.1-py3-none-any.whl ] 
+[ finished ] [ target/python-wheels/bookworm/supervisor-4.3.0-py2.py3-none-any.whl ] 
+[ building ] [ target/debs/bookworm/libsnmp-base_5.9.3+dfsg-2+deb12u1_all.deb ] 
+[ finished ] [ target/python-wheels/bookworm/swsssdk-2.0.1-py3-none-any.whl ] 
+[ building ] [ target/debs/bookworm/libnexthopgroup-dev_1.0.0_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnexthopgroup-dev_1.0.0_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libk5crypto3_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libk5crypto3_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libkrb5support0_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libkrb5support0_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libkrb5-3_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libkrb5-3_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libgssapi-krb5-2_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libgssapi-krb5-2_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libkadm5clnt-mit12_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libkadm5clnt-mit12_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libkadm5srv-mit12_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libkadm5srv-mit12_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libgssrpc4_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libgssrpc4_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/krb5-multidev_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/krb5-multidev_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libkrb5-dev_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libkrb5-dev_1.20.1-2+deb12u1+fips_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnexthopgroup-dev_1.0.0_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnexthopgroup-dev_1.0.0_amd64.deb-install ] 
+[ building ] [ target/python-wheels/bookworm/swsssdk-2.0.1-py3-none-any.whl-install ] 
+[ finished ] [ target/python-wheels/bookworm/swsssdk-2.0.1-py3-none-any.whl-install ] 
+[ building ] [ target/docker-base-bookworm.gz ] 
+[ finished ] [ target/debs/bookworm/libdashapi_1.0.0_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-genl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-genl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-route-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-route-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/python3-libyang_3.1.0-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/python3-libyang_3.1.0-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnl-genl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-genl-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-route-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-route-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/python3-libyang_3.1.0-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/python3-libyang_3.1.0-1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libdashapi_1.0.0_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libdashapi_1.0.0_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-nf-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-nf-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/python-wheels/bookworm/sonic_yang_models-1.0-py3-none-any.whl ] 
+[ finished ] [ target/debs/bookworm/libsnmp-base_5.9.3+dfsg-2+deb12u1_all.deb ] 
+[ building ] [ target/debs/bookworm/libnl-nf-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-nf-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libsnmp40_5.9.3+dfsg-2+deb12u1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libsnmp40_5.9.3+dfsg-2+deb12u1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libsnmp-base_5.9.3+dfsg-2+deb12u1_all.deb-install ] 
+[ finished ] [ target/debs/bookworm/libsnmp-base_5.9.3+dfsg-2+deb12u1_all.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-nf-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-nf-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnetsnmptrapd40_5.9.3+dfsg-2+deb12u1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnetsnmptrapd40_5.9.3+dfsg-2+deb12u1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libsnmp40_5.9.3+dfsg-2+deb12u1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libsnmp40_5.9.3+dfsg-2+deb12u1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-nf-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-nf-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-cli-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-cli-3-200_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libsnmp-dev_5.9.3+dfsg-2+deb12u1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libsnmp-dev_5.9.3+dfsg-2+deb12u1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libnetsnmptrapd40_5.9.3+dfsg-2+deb12u1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnetsnmptrapd40_5.9.3+dfsg-2+deb12u1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-cli-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-cli-3-200_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-cli-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libnl-cli-3-dev_3.7.0-0.2+b1sonic1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libsnmp-dev_5.9.3+dfsg-2+deb12u1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libsnmp-dev_5.9.3+dfsg-2+deb12u1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libnl-cli-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libnl-cli-3-dev_3.7.0-0.2+b1sonic1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libteam5_1.31-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libteam5_1.31-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/frr_10.5.4-sonic-0_amd64.deb ] 
+[ finished ] [ target/docker-base-bookworm.gz ] 
+[ building ] [ target/debs/bookworm/lldpd_1.0.16-1+deb12u1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/lldpd_1.0.16-1+deb12u1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libteam5_1.31-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libteam5_1.31-1_amd64.deb-install ] 
+[ building ] [ target/docker-base-bookworm.gz-load ] 
+[ finished ] [ target/docker-base-bookworm.gz-load ] 
+[ building ] [ target/debs/bookworm/libteamdctl0_1.31-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libteamdctl0_1.31-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libteam-utils_1.31-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libteam-utils_1.31-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libteam-dev_1.31-1_amd64.deb ] 
+[ finished ] [ target/debs/bookworm/libteam-dev_1.31-1_amd64.deb ] 
+[ building ] [ target/debs/bookworm/libteamdctl0_1.31-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libteamdctl0_1.31-1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libteam-dev_1.31-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libteam-dev_1.31-1_amd64.deb-install ] 
+[ building ] [ target/debs/bookworm/libteam-utils_1.31-1_amd64.deb-install ] 
+[ finished ] [ target/debs/bookworm/libteam-utils_1.31-1_amd64.deb-install ] 
+[ finished ] [ target/python-wheels/bookworm/sonic_yang_models-1.0-py3-none-any.whl ] 
+[ building ] [ target/python-wheels/bookworm/sonic_yang_models-1.0-py3-none-any.whl-install ] 
+[ finished ] [ target/python-wheels/bookworm/sonic_yang_models-1.0-py3-none-any.whl-install ] 
+[ building ] [ target/python-wheels/bookworm/sonic_yang_mgmt-1.0-py3-none-any.whl ] 
+[ finished ] [ target/python-wheels/bookworm/sonic_yang_mgmt-1.0-py3-none-any.whl ] 
+[ building ] [ target/python-wheels/bookworm/sonic_yang_mgmt-1.0-py3-none-any.whl-install ] 
+[ finished ] [ target/python-wheels/bookworm/sonic_yang_mgmt-1.0-py3-none-any.whl-install ] 
+[ building ] [ target/debs/bookworm/libswsscommon_1.0.0_amd64.deb ] 
+make[1]: *** [Makefile.work:789: bookworm] Terminated
+make: *** [Makefile:50: target/docker-sonic-vs.gz] Terminated
+
+Session terminated, killing shell...

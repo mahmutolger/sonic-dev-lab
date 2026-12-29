@@ -1,0 +1,27 @@
+=== build-sonic-vs: pre-flight ===
+  SONIC_ROOT : /home/mahmut/sonic_workspace/sonic-buildimage
+  PLATFORM   : vs
+  target     : docker  (make target/docker-sonic-vs.gz)
+  output     : /home/mahmut/sonic_workspace/sonic-buildimage/target/docker-sonic-vs.gz
+  USERNAME   : mahmut
+  PASSWORD   : 
+
+  [check] sonic-buildimage present
+  [check] submodules already initialized — skipping 'make init'
+  [check] .platform already 'vs' — skipping 'make configure'
+
+=== building docker (this is the long step; can take 30-90+ min) ===
+make: 'target/docker-sonic-vs.gz' is up to date.
+
+  built: /home/mahmut/sonic_workspace/sonic-buildimage/target/docker-sonic-vs.gz (214M)
+
+=== loading image into Docker ===
+Loaded image: docker-sonic-vs:latest
+
+=== build-sonic-vs: done ===
+  Image available: docker-sonic-vs:latest
+
+  Next steps:
+    Run it:                 ./run-sonic-vs.sh
+    Inspect:                docker run --rm -it --privileged docker-sonic-vs:latest bash
+    Use in containerlab:    set image: docker-sonic-vs:latest in the .clab.yml

@@ -1,0 +1,44 @@
+
+{
+    "name": "SONiC",
+    "category": "router",
+    "description": "SONiC Virtual Switch/Router",
+    "vendor_name": "SONiC",
+    "vendor_url": "https://sonic-net.github.io/SONiC/",
+    "product_name": "SONiC",
+    "product_url": "https://sonic-net.github.io/SONiC/",
+    "registry_version": 3,
+    "status": "experimental",
+    "maintainer": "SONiC",
+    "maintainer_email": "sonicproject@googlegroups.com",
+    "usage": "Supports SONiC release: my-switchdev-190926_2",
+    "first_port_name": "eth0",
+    "qemu": {
+        "adapter_type": "e1000",
+        "adapters": 10,
+        "ram": 2048,
+        "hda_disk_interface": "virtio",
+        "arch": "x86_64",
+        "console_type": "telnet",
+        "boot_priority": "d",
+        "kvm": "require"
+    },
+    "images": [
+        {
+            "filename": "sonic-vs.img",
+            "version": "my-switchdev-190926_2",
+            "md5sum": "1645e0e472c736ce41b2fdf45443a54d",
+            "filesize": 8030060544
+        }
+    ],
+    "versions": [
+        {
+            "name": "my-switchdev-190926_2",
+            "images": {
+                "hda_disk_image": "sonic-vs.img"
+            }
+        }
+    ]
+}
+
+
